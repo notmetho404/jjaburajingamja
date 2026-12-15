@@ -1,0 +1,140 @@
+# Pages CMS 설정 — https://pagescms.org
+# 인물 추가·수정, 사진·음악 업로드를 CMS 화면에서 할 수 있게 합니다.
+media:
+  input: assets
+  output: assets
+
+content:
+  - name: archive
+    label: 인물 · 사이트 문구
+    type: file
+    path: data/personas.json
+    format: json
+    fields:
+      - name: site
+        label: 사이트 문구
+        type: object
+        fields:
+          - { name: brand, label: 왼쪽 위 로고, type: string }
+          - { name: title1, label: 지도 큰 제목 1줄, type: string }
+          - { name: title2, label: 지도 큰 제목 2줄, type: string }
+          - { name: owner, label: 오른쪽 위 이름, type: string }
+          - { name: series, label: 하단 시리즈명, type: string }
+          - { name: tagline, label: 태그라인 (한 줄씩), type: string, list: true }
+          - { name: guide, label: 안내 문구, type: string }
+          - { name: centerLabel, label: 궤도 중심 문구, type: string }
+          - { name: next, label: 다음 인물 버튼, type: string }
+          - { name: back, label: 전체 지도 버튼, type: string }
+          - { name: mediaTitle, label: 미디어 화면 제목, type: string }
+          - { name: mediaLabel, label: 미디어 버튼 이름, type: string }
+          - { name: singlePhotoLabel, label: 사진 한 장일 때 이름, type: string }
+          - { name: close, label: 닫기 버튼, type: string }
+
+      - name: personas
+        label: 인물 (순서대로 01, 02 …)
+        type: object
+        list: true
+        fields:
+          - { name: id, label: 아이디 (영문 소문자·하이픈, 주소에 쓰임), type: string, required: true }
+          - { name: nameKo, label: 한글 이름, type: string, required: true }
+          - { name: nameEn, label: 영문 이름, type: string, required: true }
+          - { name: worldview, label: 세계관, type: string }
+          - { name: role, label: 역할·직업, type: string }
+          - { name: work, label: 작품명, type: string }
+          - { name: workUrl, label: 작품 링크 (선택), type: string }
+          - { name: intro, label: 소개글 (줄바꿈 가능), type: text }
+          - { name: tags, label: 태그, type: string, list: true }
+          - { name: orbLabel, label: 지도 원호 문구 (영문), type: string }
+          - name: theme
+            label: 테마
+            type: object
+            fields:
+              - { name: glow, label: 지도 광원 색, type: color }
+
+          - name: portrait
+            label: 세로 원화 (지도 원형 + 모바일 상세) — 필수
+            type: object
+            fields:
+              - { name: src, label: 이미지, type: image, required: true }
+              - name: crop
+                label: 합본에서 오려 쓸 때만 (원본 픽셀 영역)
+                type: object
+                fields:
+                  - { name: x, label: x, type: number }
+                  - { name: y, label: y, type: number }
+                  - { name: w, label: 너비, type: number }
+                  - { name: h, label: 높이, type: number }
+              - name: eye
+                label: 두 눈 위치 (이미지 대비 0~1)
+                type: object
+                fields:
+                  - { name: x, label: 가로 위치, type: number }
+                  - { name: y, label: 세로 위치, type: number }
+                  - { name: gap, label: 두 눈 사이 간격, type: number }
+              - name: orb
+                label: 지도 원 안 확대·눈 위치
+                type: object
+                fields:
+                  - { name: zoom, label: 확대 배율, type: number }
+                  - name: at
+                    label: 눈 위치
+                    type: object
+                    fields:
+                      - { name: x, label: 가로, type: number }
+                      - { name: y, label: 세로, type: number }
+              - name: mobileAt
+                label: 모바일 상세에서 눈 위치
+                type: object
+                fields:
+                  - { name: x, label: 가로, type: number }
+                  - { name: y, label: 세로, type: number }
+              - { name: maxUpscale, label: 저해상도일 때 최대 확대 배율, type: number }
+
+          - name: wide
+            label: 가로 화보 (없으면 비워 두세요)
+            type: object
+            fields:
+              - { name: src, label: 이미지, type: image }
+              - name: eye
+                label: 두 눈 위치 (이미지 대비 0~1)
+                type: object
+                fields:
+                  - { name: x, label: 가로 위치, type: number }
+                  - { name: y, label: 세로 위치, type: number }
+                  - { name: gap, label: 두 눈 사이 간격, type: number }
+              - name: at
+                label: 화면에서 눈을 놓을 위치
+                type: object
+                fields:
+                  - { name: x, label: 가로, type: number }
+                  - { name: y, label: 세로, type: number }
+              - { name: zoom, label: 확대 배율, type: number }
+
+          - name: gallery
+            label: 미디어 사진들
+            type: object
+            list: true
+            fields:
+              - { name: src, label: 이미지, type: image }
+              - { name: label, label: 작은 이름표 (영문), type: string }
+              - name: crop
+                label: 합본에서 오려 쓸 때만
+                type: object
+                fields:
+                  - { name: x, label: x, type: number }
+                  - { name: y, label: y, type: number }
+                  - { name: w, label: 너비, type: number }
+                  - { name: h, label: 높이, type: number }
+              - name: thumb
+                label: 작은 사진에서 보일 중심
+                type: object
+                fields:
+                  - { name: x, label: 가로, type: number }
+                  - { name: y, label: 세로, type: number }
+
+          - name: track
+            label: 테마곡 (없으면 비워 두세요)
+            type: object
+            fields:
+              - { name: title, label: 곡 제목, type: string }
+              - { name: src, label: mp3 파일, type: file, options: { extensions: [mp3, m4a, ogg, wav] } }

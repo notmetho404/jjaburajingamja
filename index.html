@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100E19">
+<title>AFTERIMAGE · Atlas of selves</title>
+<!-- 한글 서체: 온라인일 때만 불러오고, 오프라인이면 시스템 명조/고딕으로 대체됩니다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-map">
+
+<!-- 배경: 별 사진 + 빛 번짐 + 궤도 -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-stars"></div>
+  <div class="bg-glow g-blue"></div>
+  <div class="bg-glow g-purple"></div>
+  <div class="bg-glow g-pink"></div>
+</div>
+<svg id="orbits" aria-hidden="true" focusable="false">
+  <g id="orbit-main"></g>
+  <g id="orbit-pair" class="pair"></g>
+</svg>
+
+<main id="app">
+
+  <!-- ① 지도 (1–2쪽) -->
+  <section id="map" class="view" aria-label="인물 지도">
+    <header class="m-top">
+      <span class="brand" data-site="brand"></span>
+      <span class="owner"><span data-site="owner"></span><span class="owner-count" id="count"></span></span>
+    </header>
+
+    <div class="m-title">
+      <h1 class="t-atlas" data-site="title1"></h1>
+      <div class="t-of" data-site="title2"></div>
+      <svg class="t-star sparkle" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#sp"/></svg>
+      <p class="t-tag"></p>
+      <p class="t-guide" data-site="guide"></p>
+    </div>
+
+    <div id="stars" aria-hidden="true"></div>
+    <div id="orbs"></div>
+
+    <div class="m-cap" aria-live="polite">
+      <div class="cap-row"><span class="cap-num"></span><span class="cap-label" data-site="centerLabel"></span></div>
+      <div class="cap-work"><span class="cw-name"></span><span class="cw-slash">/</span><span class="cw-work"></span></div>
+    </div>
+    <footer class="m-foot">
+      <span class="foot-series"><span class="fs-num"></span><i>/</i><span data-site="series"></span></span>
+      <nav class="dots" id="dots-map" aria-label="인물 미리보기"></nav>
+      <button class="next" id="next-map" type="button"><span data-site="next"></span><b aria-hidden="true">→</b></button>
+    </footer>
+  </section>
+
+  <!-- ② 인물 상세 (3–4쪽, 모바일 7쪽 가운데) -->
+  <section id="detail" class="view" aria-label="인물 상세">
+    <div class="d-reveal" id="d-reveal">
+      <div class="d-fill" id="d-fill"></div>
+      <div class="d-frame" id="d-frame"><div class="d-img" id="d-img"><img alt="" draggable="false"></div></div>
+      <div class="d-shade" id="d-shade"></div>
+    </div>
+    <svg class="d-star sparkle" id="d-star" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#sp"/></svg>
+    <svg class="d-orbit" id="d-orbit" aria-hidden="true" focusable="false"><g id="orbit-pair-front" class="pair"></g></svg>
+
+    <div class="d-scroll" id="d-scroll">
+      <div class="d-hero-space" id="d-hero-space"></div>
+      <div class="d-content">
+        <div class="d-name" id="d-name" aria-label=""><span class="n1"></span><span class="n2"></span></div>
+        <div class="d-ko">
+          <span class="ko-name"></span>
+          <span class="ko-meta"><span class="ko-wv"></span><i>·</i><span class="ko-role"></span></span>
+        </div>
+        <h2 class="d-work"></h2>
+        <div class="d-introwrap">
+          <p class="d-intro" id="d-intro"></p>
+          <button class="more" id="d-more" type="button" hidden>더 읽기</button>
+        </div>
+        <div class="d-tags"></div>
+        <div class="d-player-slot" id="d-player-slot"></div>
+        <div class="d-media" id="d-media"></div>
+      </div>
+    </div>
+
+    <div class="d-top">
+      <button class="back" id="d-back" type="button"><b aria-hidden="true">←</b><span data-site="back"></span></button>
+      <span class="d-count" id="d-count"></span>
+    </div>
+    <footer class="d-foot">
+      <span class="foot-series"><span class="fs-num"></span><i>/</i><span data-site="series"></span></span>
+      <nav class="dots" id="dots-detail" aria-label="인물 전환"></nav>
+      <button class="next" id="next-detail" type="button"><span data-site="next"></span><b aria-hidden="true">→</b></button>
+    </footer>
+  </section>
+
+  <!-- ③ 미디어 (5–6쪽) -->
+  <section id="media" class="view" role="dialog" aria-modal="true" aria-label="미디어">
+    <header class="x-top">
+      <button class="back" id="x-back" type="button"><b aria-hidden="true">←</b><span id="x-back-label"></span></button>
+      <span class="x-title" data-site="mediaTitle"></span>
+      <button class="x-close-top" id="x-close-top" type="button"><span data-site="close"></span><b aria-hidden="true">×</b></button>
+    </header>
+    <div class="x-stage" id="x-stage">
+      <div class="x-row" id="x-row"></div>
+      <div class="x-player-slot" id="x-player-slot"></div>
+    </div>
+    <div class="x-pager" id="x-pager" hidden>
+      <button type="button" id="x-prev" aria-label="이전 사진">←</button>
+      <span><b id="x-cur">01</b> / <span id="x-total">02</span></span>
+      <button type="button" id="x-next" aria-label="다음 사진">→</button>
+    </div>
+    <button class="x-close" id="x-close" type="button"><span data-site="close"></span><b aria-hidden="true">×</b></button>
+    <div class="x-light" id="x-light" hidden><img alt="" draggable="false"><button type="button" class="x-light-close" aria-label="확대 닫기">×</button></div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="sp" d="M0-1Q.13-.13 1 0Q.13.13 0 1Q-.13.13-1 0Q-.13-.13 0-1Z"/>
+  </defs>
+</svg>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#FAF8F2">JavaScript가 필요합니다.</p></noscript>
+<script>
+/* 데이터 읽기: 서버(GitHub/Cloudflare 등)에서는 data/personas.json, 더블클릭(file://)에서는 data/personas.js 를 읽습니다.
+   이미지의 가로·세로 크기는 파일에서 자동으로 알아냅니다. */
+(function () {
+  function add(src) { var s = document.createElement('script'); s.src = src; return s; }
+  function sized(spec) {
+    if (!spec || !spec.src) return Promise.resolve();
+    return new Promise(function (ok) {
+      var im = new Image();
+      im.onload = function () { spec.w = im.naturalWidth; spec.h = im.naturalHeight; ok(); };
+      im.onerror = ok; im.src = spec.src;
+    });
+  }
+  /* CMS가 비워 둔 칸("" 또는 {})은 "없음"으로 취급합니다 */
+  function clean(o) {
+    if (Array.isArray(o)) return o.map(clean).filter(function (v) { return v != null; });
+    if (o && typeof o === 'object') {
+      Object.keys(o).forEach(function (k) {
+        var v = clean(o[k]);
+        if (v == null || v === '' || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length)) delete o[k]; else o[k] = v;
+      });
+      return o;
+    }
+    return o;
+  }
+  function boot(d) {
+    d = clean(d || {});
+    d.personas = (d.personas || []).filter(function (p) { return p && p.id; });
+    d.personas.forEach(function (p) {
+      if (p.wide && !p.wide.src) delete p.wide;
+      if (p.track && !p.track.src) delete p.track;
+      if (p.gallery) p.gallery = p.gallery.filter(function (g) { return g && g.src; });
+    });
+    var P = (d.personas || []).filter(Boolean), jobs = [];
+    P.forEach(function (p) {
+      jobs.push(sized(p.portrait)); jobs.push(sized(p.wide));
+      (p.gallery || []).forEach(function (g) { jobs.push(sized(g)); });
+    });
+    Promise.all(jobs).then(function () {
+      window.SITE = d.site || {}; window.PERSONAS = P;
+      document.body.appendChild(add('js/app.js'));
+    });
+  }
+  function fallback() {
+    var s = add('data/personas.js');
+    s.onload = function () { boot(window.NIGHT_ORBIT_DATA); };
+    document.body.appendChild(s);
+  }
+  if (location.protocol === 'file:') return fallback();
+  fetch('data/personas.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(boot, fallback);
+})();
+</script>
+</body>
+</html>
