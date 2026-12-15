@@ -1,9 +1,11 @@
 {
   "site": {
+    "background": "/assets/masterpiece, best quality, amazing quality, highres, high quality, very aestheti s-1286994590_clean.png",
+    "backgroundDim": 0.78,
     "brand": "AFTERIMAGE",
     "title1": "Atlas",
     "title2": "of selves",
-    "owner": "BUJJIMAN",
+    "owner": "짜부라진감자",
     "series": "NIGHT ORBIT",
     "tagline": [
       "두 개의 이름,",
@@ -16,9 +18,7 @@
     "mediaTitle": "Media",
     "mediaLabel": "미디어",
     "singlePhotoLabel": "대표 사진",
-    "close": "닫기",
-    "background": "assets/stars.jpg",
-    "backgroundDim": 0.78
+    "close": "닫기"
   },
   "personas": [
     {
@@ -28,15 +28,13 @@
       "worldview": "경계원 / 칠죄종",
       "role": "센티넬",
       "work": "건전한 색욕 생활",
-      "workUrl": "",
       "intro": "소방공무원을 준비하던 스물셋에 딥홀에 휘말렸다.\n붉은 역안과 깨진 거울 같은 헤일로를 지닌 채\n2043년, 열세 해 만에 돌아왔다.",
-      "tags": [],
       "orbLabel": "SEO GEON / LUST",
       "theme": {
         "glow": "#d2308f"
       },
       "portrait": {
-        "src": "assets/01-portrait.jpg",
+        "src": "/assets/01-portrait.jpg",
         "eye": {
           "x": 0.5,
           "y": 0.346,
@@ -55,7 +53,7 @@
         }
       },
       "wide": {
-        "src": "assets/01-wide.png",
+        "src": "/assets/01-wide.png",
         "eye": {
           "x": 0.405,
           "y": 0.284,
@@ -67,13 +65,9 @@
         },
         "zoom": 1
       },
-      "detail": {
-        "textShiftY": 0,
-        "shade": 1
-      },
       "gallery": [
         {
-          "src": "assets/01-portrait.jpg",
+          "src": "/assets/01-portrait.jpg",
           "label": "PORTRAIT",
           "thumb": {
             "x": 0.5,
@@ -81,7 +75,7 @@
           }
         },
         {
-          "src": "assets/01-wide.png",
+          "src": "/assets/01-wide.png",
           "label": "STILL",
           "thumb": {
             "x": 0.42,
@@ -91,7 +85,7 @@
       ],
       "track": {
         "title": "Velvet Static",
-        "src": "assets/01-theme.mp3"
+        "src": "/assets/01-theme.mp3"
       }
     },
     {
@@ -101,7 +95,6 @@
       "worldview": "해변 도시",
       "role": "수영 강사",
       "work": "여름의 끝",
-      "workUrl": "",
       "intro": "여름이 가기 전에 한 번만 더 보자.",
       "tags": [
         "장난기",
@@ -112,7 +105,7 @@
         "glow": "#c43a78"
       },
       "portrait": {
-        "src": "assets/reference-strip.webp",
+        "src": "/assets/reference-strip.webp",
         "crop": {
           "x": 454,
           "y": 30,
@@ -137,28 +130,22 @@
         },
         "maxUpscale": 3.4
       },
-      "wide": null,
-      "detail": {
-        "textShiftY": 0,
-        "shade": 1
-      },
       "gallery": [
         {
-          "src": "assets/reference-strip.webp",
+          "src": "/assets/reference-strip.webp",
+          "label": "PORTRAIT",
           "crop": {
             "x": 454,
             "y": 70,
             "w": 135,
             "h": 200
           },
-          "label": "PORTRAIT",
           "thumb": {
             "x": 0.5,
             "y": 0.5
           }
         }
-      ],
-      "track": null
+      ]
     }
   ]
 }
