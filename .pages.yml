@@ -2,7 +2,7 @@
 # 인물 추가·수정, 사진·음악 업로드를 CMS 화면에서 할 수 있게 합니다.
 media:
   input: assets
-  output: assets
+  output: /assets
 
 content:
   - name: archive
@@ -35,7 +35,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: id, label: 아이디 (영문 소문자·하이픈, 주소에 쓰임), type: string, required: true }
+          - { name: id, label: "아이디 (영문 소문자·하이픈, 주소에 쓰임)", type: string, required: true }
           - { name: nameKo, label: 한글 이름, type: string, required: true }
           - { name: nameEn, label: 영문 이름, type: string, required: true }
           - { name: worldview, label: 세계관, type: string }
@@ -49,7 +49,7 @@ content:
             label: 테마
             type: object
             fields:
-              - { name: glow, label: 지도 광원 색, type: color }
+              - { name: glow, label: "지도 광원 색 (예: #d2308f)", type: string }
 
           - name: portrait
             label: 세로 원화 (지도 원형 + 모바일 상세) — 필수

@@ -156,6 +156,10 @@
       if (p.wide && !p.wide.src) delete p.wide;
       if (p.track && !p.track.src) delete p.track;
       if (p.gallery) p.gallery = p.gallery.filter(function (g) { return g && g.src; });
+      /* CMS가 "/assets/..."로 적어도 상대경로로 바꿔 file:// 에서도 동작하게 함 */
+      [p.portrait, p.wide, p.track].concat(p.gallery || []).forEach(function (o) {
+        if (o && typeof o.src === 'string') o.src = o.src.replace(/^\/+/, '');
+      });
     });
     var P = (d.personas || []).filter(Boolean), jobs = [];
     P.forEach(function (p) {
