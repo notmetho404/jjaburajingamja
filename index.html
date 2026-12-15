@@ -98,22 +98,17 @@
 
   <!-- ③ 미디어 (5–6쪽) -->
   <section id="media" class="view" role="dialog" aria-modal="true" aria-label="미디어">
-    <header class="x-top">
-      <button class="back" id="x-back" type="button"><b aria-hidden="true">←</b><span id="x-back-label"></span></button>
-      <span class="x-title" data-site="mediaTitle"></span>
-      <button class="x-close-top" id="x-close-top" type="button"><span data-site="close"></span><b aria-hidden="true">×</b></button>
-    </header>
+    <button class="x-close" id="x-close" type="button"><span data-site="close"></span><b aria-hidden="true">×</b></button>
+    <button class="x-arrow prev" id="x-prev" type="button" aria-label="이전 사진">‹</button>
+    <button class="x-arrow next" id="x-next" type="button" aria-label="다음 사진">›</button>
     <div class="x-body">
       <div class="x-stage" id="x-stage">
         <div class="x-view" id="x-view"></div>
-        <button class="x-arrow prev" id="x-prev" type="button" aria-label="이전 사진">‹</button>
-        <button class="x-arrow next" id="x-next" type="button" aria-label="다음 사진">›</button>
       </div>
       <div class="x-cap" id="x-cap" aria-live="polite"></div>
       <div class="x-thumbs" id="x-thumbs" role="list"></div>
+      <div class="x-player-slot" id="x-player-slot"></div>
     </div>
-    <div class="x-player-slot" id="x-player-slot"></div>
-    <button class="x-close" id="x-close" type="button"><span data-site="close"></span><b aria-hidden="true">×</b></button>
   </section>
 </main>
 

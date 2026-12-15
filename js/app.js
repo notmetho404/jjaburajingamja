@@ -579,7 +579,6 @@ let xItems = [];
 
 function renderMedia(i, sel = 0) {
   const p = P[i]; const g = p.gallery || [];
-  $('#x-back-label').textContent = `${p.nameKo} 프로필`;
   X.view.innerHTML = ''; X.thumbs.innerHTML = ''; xItems = [];
   g.forEach((it, k) => {
     const slide = el('div', 'x-slide');
@@ -592,7 +591,7 @@ function renderMedia(i, sel = 0) {
     xItems.push({ slide, th, ar: aspectOf(it), spec: it });
   });
   const multi = g.length > 1; X.thumbs.hidden = !multi; X.prev.hidden = X.next.hidden = !multi;
-  setMedia(sel, true); layoutMedia(); mountXPlayer();
+  setMedia(sel, true); mountXPlayer(); layoutMedia();
 }
 function setMedia(n, first) {
   if (!xItems.length) return;
@@ -601,7 +600,6 @@ function setMedia(n, first) {
     x.slide.classList.toggle('on', k === n); x.slide.classList.toggle('before', k < n); x.slide.classList.toggle('after', k > n);
     x.th.classList.toggle('on', k === n); x.th.setAttribute('aria-current', k === n ? 'true' : 'false');
   });
-  if (xItems[n].h) X.stage.style.setProperty('--ah', xItems[n].h + 'px');
   X.cap.textContent = `${pad(n + 1)}   /   ${xItems[n].spec.label || ''}`;
   X.prev.disabled = n === 0; X.next.disabled = n === xItems.length - 1;
   if (xItems.length > 1) {   // 목록 안에서만 가로 스크롤(페이지가 움직이지 않게)
@@ -622,7 +620,6 @@ function layoutMedia() {
     x.slide.style.setProperty('--pw', w + 'px'); x.slide.style.setProperty('--ph', h + 'px');
   });
   X.stage.style.flex = 'none'; X.stage.style.height = maxH + 'px';  // 사진 바로 아래에 목록이 붙도록
-  const cur = xItems[S.mediaSel]; if (cur) X.stage.style.setProperty('--ah', cur.h + 'px');
 }
 function mountXPlayer() {
   const p = P[S.cur]; X.pslot.innerHTML = '';
@@ -631,12 +628,19 @@ function mountXPlayer() {
 }
 X.prev.addEventListener('click', () => goMedia(S.mediaSel - 1));
 X.next.addEventListener('click', () => goMedia(S.mediaSel + 1));
-let swipe = null;                                                  // 좌우로 밀어서 이동
-X.stage.addEventListener('pointerdown', e => { if (!e.target.closest('.x-arrow')) swipe = { x: e.clientX, y: e.clientY }; });
+let swipe = null, dragged = false;                                  // 좌우로 밀어서 이동
+X.stage.addEventListener('pointerdown', e => { swipe = { x: e.clientX, y: e.clientY }; dragged = false; });
 X.stage.addEventListener('pointerup', e => {
   if (!swipe) return; const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
+  if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { dragged = true; setTimeout(() => { dragged = false; }, 0); }
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) goMedia(S.mediaSel + (dx < 0 ? 1 : -1));
 });
+// 사진·목록·버튼 바깥(어두운 배경)을 누르면 닫기
+els.media.addEventListener('click', e => {
+  if (dragged || S.view !== 'media') return;
+  if (!e.target.closest('.x-slide, .x-arrow, .x-th, .x-player-slot, .x-close, .x-cap')) closeMedia();
+});
+if (window.ResizeObserver) new ResizeObserver(() => { if (S.view === 'media') layoutMedia(); }).observe(X.pslot);   // 플레이어가 나타나면 사진 크기를 다시 맞춤
 X.stage.addEventListener('pointercancel', () => { swipe = null; });
 
 async function openMedia(sel = 0, instant = false) {
@@ -839,9 +843,7 @@ window.addEventListener('pointerdown', () => body.classList.remove('kbd'), true)
 $('#next-map').addEventListener('click', () => { if (!S.busy) setActive(S.active + 1); });
 $('#next-detail').addEventListener('click', () => stepDetail(1));
 $('#d-back').addEventListener('click', goMap);
-$('#x-back').addEventListener('click', closeMedia);
 $('#x-close').addEventListener('click', closeMedia);
-$('#x-close-top').addEventListener('click', closeMedia);
 
 window.addEventListener('keydown', e => {
   if (e.defaultPrevented) return;
