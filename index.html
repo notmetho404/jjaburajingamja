@@ -161,6 +161,13 @@
       jobs.push(sized(p.portrait)); jobs.push(sized(p.wide));
       (p.gallery || []).forEach(function (g) { jobs.push(sized(g)); });
     });
+    /* 홈페이지 배경 사진·어둡기 */
+    var st = d.site || {}, root = document.documentElement.style;
+    if (typeof st.background === 'string' && st.background) {
+      var bg = new URL(st.background.replace(/^\/+/, ''), document.baseURI).href;
+      root.setProperty('--bg-img', 'url("' + bg + '")');
+    }
+    if (typeof st.backgroundDim === 'number' && st.backgroundDim >= 0 && st.backgroundDim <= 1) root.setProperty('--bg-dim', st.backgroundDim);
     Promise.all(jobs).then(function () {
       window.SITE = d.site || {}; window.PERSONAS = P;
       document.body.appendChild(add('js/app.js'));

@@ -15,6 +15,8 @@ content:
         label: 사이트 문구
         type: object
         fields:
+          - { name: background, label: 홈페이지 배경 사진, type: image }
+          - { name: backgroundDim, label: "배경 어둡기 (0=원본 그대로 ~ 1=거의 검정, 기본 0.78)", type: number }
           - { name: brand, label: 왼쪽 위 로고, type: string }
           - { name: title1, label: 지도 큰 제목 1줄, type: string }
           - { name: title2, label: 지도 큰 제목 2줄, type: string }

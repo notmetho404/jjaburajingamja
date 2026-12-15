@@ -17,7 +17,9 @@ window.NIGHT_ORBIT_DATA = {
     "mediaTitle": "Media",
     "mediaLabel": "미디어",
     "singlePhotoLabel": "대표 사진",
-    "close": "닫기"
+    "close": "닫기",
+    "background": "assets/stars.jpg",
+    "backgroundDim": 0.78
   },
   "personas": [
     {

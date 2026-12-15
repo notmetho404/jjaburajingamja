@@ -44,7 +44,7 @@ body.kbd :focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-
 /* ───────── 배경 ───────── */
 #bg{position:fixed;inset:0;overflow:hidden;background:var(--bg);z-index:0;pointer-events:none}
 .bg-stars{position:absolute;inset:-18px;
-  background:linear-gradient(rgba(12,8,34,.78),rgba(12,8,34,.78)),url(../assets/stars.jpg) center/cover no-repeat;
+  background:linear-gradient(rgba(12,8,34,var(--bg-dim,.78)),rgba(12,8,34,var(--bg-dim,.78))),var(--bg-img,url(../assets/stars.jpg)) center/cover no-repeat;
   transform:translate3d(calc(var(--mx)*5px),calc(var(--my)*5px),0)}
 .bg-glow{position:absolute;pointer-events:none;mix-blend-mode:screen;will-change:transform}
 .g-blue{inset:0;background:radial-gradient(circle at 20% 92%,rgba(38,62,190,.92),rgba(24,30,120,.5) 30vmax,transparent 66vmax)}
