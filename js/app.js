@@ -574,66 +574,70 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* ==========================================================================
    미디어
    ========================================================================== */
-const X = { row: $('#x-row'), stage: $('#x-stage'), pager: $('#x-pager'), pslot: $('#x-player-slot'), light: $('#x-light') };
+const X = { stage: $('#x-stage'), view: $('#x-view'), thumbs: $('#x-thumbs'), cap: $('#x-cap'), prev: $('#x-prev'), next: $('#x-next'), pslot: $('#x-player-slot') };
 let xItems = [];
 
 function renderMedia(i, sel = 0) {
   const p = P[i]; const g = p.gallery || [];
   $('#x-back-label').textContent = `${p.nameKo} 프로필`;
-  X.row.innerHTML = ''; xItems = []; X.pslot.innerHTML = '';
+  X.view.innerHTML = ''; X.thumbs.innerHTML = ''; xItems = [];
   g.forEach((it, k) => {
-    const item = el('div', 'x-item'); item.dataset.k = k;
-    const ph = el('button', 'ph'); ph.type = 'button'; ph.setAttribute('aria-label', `${it.label || ''} ${pad(k + 1)} 원본 비율로 확대`);
-    const { fr } = frame(it, 1, 1 / aspectOf(it), {}); // 비율이 컨테이너와 같아 잘리지 않음
-    ph.appendChild(fr); ph.addEventListener('click', () => openLight(k));
-    const slot = el('div', 'x-inplayer'); const cap = el('div', 'x-cap', `${pad(k + 1)}   /   ${it.label || ''}`);
-    item.append(ph, slot, cap); X.row.appendChild(item); xItems.push({ item, ph, slot, ar: aspectOf(it), spec: it });
+    const slide = el('div', 'x-slide');
+    const { fr } = frame(it, 1, 1 / aspectOf(it), {});            // 비율이 컨테이너와 같아 잘리지 않음
+    slide.appendChild(fr); X.view.appendChild(slide);
+    const th = el('button', 'x-th'); th.type = 'button'; th.setAttribute('aria-label', `${it.label || ''} ${pad(k + 1)} 보기`);
+    const t = it.thumb || { x: .5, y: .4 };
+    th.appendChild(frame(it, 1, 1, { focus: t, at: t }).fr);
+    th.addEventListener('click', () => goMedia(k)); X.thumbs.appendChild(th);
+    xItems.push({ slide, th, ar: aspectOf(it), spec: it });
   });
-  S.mediaSel = sel; xItems.forEach((x, k) => x.item.classList.toggle('sel', k === sel && g.length > 1));
-  $('#x-total').textContent = pad(g.length); X.pager.hidden = !(S.mobile && g.length > 1);
-  layoutMedia(); mountXPlayer();
+  const multi = g.length > 1; X.thumbs.hidden = !multi; X.prev.hidden = X.next.hidden = !multi;
+  setMedia(sel, true); layoutMedia(); mountXPlayer();
 }
-function layoutMedia() {
+function setMedia(n, first) {
   if (!xItems.length) return;
-  const { W, H, u } = S;
-  if (S.mobile) {
-    const sw = W * .84, sh = Math.max(200, H - 84 - 170 - 40);
-    xItems.forEach(x => { let w = Math.min(sw, sh * x.ar), h = w / x.ar; if (h > sh) { h = sh; w = h * x.ar; } x.item.style.setProperty('--pw', w + 'px'); x.item.style.setProperty('--ph', h + 'px'); });
-  } else {
-    const avail = W * .89, gap = 32 * u;
-    let hs = xItems.map(x => (x.ar < 1 ? H * .665 : H * .56)), ws = xItems.map((h, k) => h * xItems[k].ar);
-    hs = xItems.map((x, k) => Math.min(hs[k], 760)); ws = hs.map((h, k) => h * xItems[k].ar);
-    const total = ws.reduce((a, b) => a + b, 0) + gap * (xItems.length - 1);
-    const f = total > avail ? avail / total : 1;
-    xItems.forEach((x, k) => { x.item.style.setProperty('--pw', (ws[k] * f) + 'px'); x.item.style.setProperty('--ph', (hs[k] * f) + 'px'); });
+  n = clamp(n, 0, xItems.length - 1); S.mediaSel = n;
+  xItems.forEach((x, k) => {
+    x.slide.classList.toggle('on', k === n); x.slide.classList.toggle('before', k < n); x.slide.classList.toggle('after', k > n);
+    x.th.classList.toggle('on', k === n); x.th.setAttribute('aria-current', k === n ? 'true' : 'false');
+  });
+  if (xItems[n].h) X.stage.style.setProperty('--ah', xItems[n].h + 'px');
+  X.cap.textContent = `${pad(n + 1)}   /   ${xItems[n].spec.label || ''}`;
+  X.prev.disabled = n === 0; X.next.disabled = n === xItems.length - 1;
+  if (xItems.length > 1) {   // 목록 안에서만 가로 스크롤(페이지가 움직이지 않게)
+    const th = xItems[n].th, box = X.thumbs;
+    box.scrollTo({ left: th.offsetLeft - (box.clientWidth - th.offsetWidth) / 2, behavior: first || reduce ? 'auto' : 'smooth' });
   }
 }
+function goMedia(n) { if (n === S.mediaSel || n < 0 || n >= xItems.length) return; setMedia(n); }
+function layoutMedia() {
+  if (!xItems.length) return;
+  X.stage.style.flex = ''; X.stage.style.height = '';                 // 먼저 가용 영역을 잰다
+  const r = X.stage.getBoundingClientRect(); if (!r.width || !r.height) return;
+  let maxH = 0;
+  xItems.forEach(x => {
+    const g = geomOf(x.spec); let w = Math.min(r.width, r.height * x.ar), h = w / x.ar;
+    if (w > g.cw * 2) { w = g.cw * 2; h = w / x.ar; }               // 저해상도 원본은 2배까지만 키움
+    x.w = w; x.h = h; maxH = Math.max(maxH, h);
+    x.slide.style.setProperty('--pw', w + 'px'); x.slide.style.setProperty('--ph', h + 'px');
+  });
+  X.stage.style.flex = 'none'; X.stage.style.height = maxH + 'px';  // 사진 바로 아래에 목록이 붙도록
+  const cur = xItems[S.mediaSel]; if (cur) X.stage.style.setProperty('--ah', cur.h + 'px');
+}
 function mountXPlayer() {
-  const p = P[S.cur]; xItems.forEach(x => x.slot.innerHTML = ''); X.pslot.innerHTML = '';
+  const p = P[S.cur]; X.pslot.innerHTML = '';
   if (!(p.track && p.track.src)) return;
-  AUD.attach(S.cur);
-  const ui = AUD.makeUI(S.cur);
-  if (S.mobile) X.pslot.appendChild(ui); else xItems[xItems.length - 1].slot.appendChild(ui);
+  AUD.attach(S.cur); X.pslot.appendChild(AUD.makeUI(S.cur));
 }
-function mediaIndex() {
-  if (!S.mobile) return S.mediaSel;
-  const w = X.row.clientWidth || 1; return clamp(Math.round(X.row.scrollLeft / w), 0, xItems.length - 1);
-}
-X.row.addEventListener('scroll', () => { if (!S.mobile) return; const k = mediaIndex(); $('#x-cur').textContent = pad(k + 1); S.mediaSel = k; }, { passive: true });
-$('#x-prev').addEventListener('click', () => scrollMedia(-1));
-$('#x-next').addEventListener('click', () => scrollMedia(1));
-function scrollMedia(d) { const k = clamp(mediaIndex() + d, 0, xItems.length - 1); X.row.scrollTo({ left: k * X.row.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); }
-
-function openLight(k) {
-  const x = xItems[k]; if (!x) return;
-  const L = X.light; L.querySelector('img').remove?.();
-  $$('.fr', L).forEach(n => n.remove());
-  const maxW = S.W - 48, maxH = S.H - 72; let w = Math.min(maxW, maxH * x.ar), h = w / x.ar;
-  const { fr } = frame(x.spec, 1, 1 / x.ar, {}); fr.style.cssText = `position:relative;width:${w}px;height:${h}px;animation:zin .4s var(--ease)`;
-  L.insertBefore(fr, L.firstChild); L.hidden = false; L.dataset.k = k; L.focus && L.setAttribute('tabindex', '-1');
-}
-function closeLight() { X.light.hidden = true; $$('.fr', X.light).forEach(n => n.remove()); }
-X.light.addEventListener('click', closeLight);
+X.prev.addEventListener('click', () => goMedia(S.mediaSel - 1));
+X.next.addEventListener('click', () => goMedia(S.mediaSel + 1));
+let swipe = null;                                                  // 좌우로 밀어서 이동
+X.stage.addEventListener('pointerdown', e => { if (!e.target.closest('.x-arrow')) swipe = { x: e.clientX, y: e.clientY }; });
+X.stage.addEventListener('pointerup', e => {
+  if (!swipe) return; const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) goMedia(S.mediaSel + (dx < 0 ? 1 : -1));
+});
+X.stage.addEventListener('pointercancel', () => { swipe = null; });
 
 async function openMedia(sel = 0, instant = false) {
   if (S.busy) return;
@@ -646,13 +650,12 @@ async function showMedia(i, sel, instant) {
   els.media.classList.add('on'); S.view = 'media';
   els.detail.setAttribute('inert', '');
   await wait(instant || reduce ? 30 : 360);
-  if (S.mobile) X.row.scrollLeft = sel * X.row.clientWidth;
-  else if (xItems[sel]) xItems[sel].item.scrollIntoView({ inline: 'center', block: 'nearest' });
-  const f = xItems[sel] ? xItems[sel].ph : $('#x-close'); try { f.focus({ preventScroll: true }); } catch (e) {}
+  layoutMedia();
+  const f = xItems.length > 1 && xItems[S.mediaSel] ? xItems[S.mediaSel].th : $('#x-close'); try { f.focus({ preventScroll: true }); } catch (e) {}
   S.busy = false; flush();
 }
 async function hideMedia(instant) {
-  S.busy = true; closeLight();
+  S.busy = true;
   els.media.classList.remove('on'); body.classList.remove('is-media');
   els.detail.removeAttribute('inert');
   // 상세의 플레이어를 다시 연결 (재생 위치 유지)
@@ -793,7 +796,6 @@ function flush() { if (S.pending && !S.busy) { const r = S.pending; S.pending = 
 async function show(r) {
   if (S.busy) { S.pending = r; return; }
   const from = S.view;
-  closeLight();
   if (r.view === 'map') {
     if (from === 'media') { await hideMedia(true); }
     if (S.view === 'detail') { await leaveDetail(r.idx != null ? r.idx : S.cur); }
@@ -840,13 +842,11 @@ $('#d-back').addEventListener('click', goMap);
 $('#x-back').addEventListener('click', closeMedia);
 $('#x-close').addEventListener('click', closeMedia);
 $('#x-close-top').addEventListener('click', closeMedia);
-$('.x-light-close').addEventListener('click', e => { e.stopPropagation(); closeLight(); });
 
 window.addEventListener('keydown', e => {
   if (e.defaultPrevented) return;
   const k = e.key;
   if (k === 'Escape') {
-    if (!X.light.hidden) { closeLight(); e.preventDefault(); return; }
     if (S.view === 'media') { closeMedia(); e.preventDefault(); }
     return;
   }
@@ -855,9 +855,8 @@ window.addEventListener('keydown', e => {
     const d = k === 'ArrowRight' ? 1 : -1;
     if (S.view === 'detail') { stepDetail(d); e.preventDefault(); }
     else if (S.view === 'map' && !S.busy) { setActive(S.active + d); e.preventDefault(); }
-    else if (S.view === 'media' && X.light.hidden) { if (S.mobile) scrollMedia(d); else { const n = clamp(S.mediaSel + d, 0, xItems.length - 1); S.mediaSel = n; xItems.forEach((x, j) => x.item.classList.toggle('sel', j === n && xItems.length > 1)); xItems[n].ph.focus(); xItems[n].item.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } e.preventDefault(); }
+    else if (S.view === 'media') { goMedia(S.mediaSel + d); e.preventDefault(); }
   }
-  if (S.view === 'media' && !X.light.hidden && (k === 'ArrowRight' || k === 'ArrowLeft')) { /* 라이트박스 내 이동 */ }
 });
 
 let rt;
@@ -865,7 +864,7 @@ function onResize() {
   const wasMobile = S.mobile;
   layoutMap();
   if (S.view !== 'map' || S.busy) { if (!S.busy) { layoutDetail(); } }
-  if (S.view === 'media') { if (wasMobile !== S.mobile) { renderMedia(S.cur, S.mediaSel); } else { layoutMedia(); } }
+  if (S.view === 'media') layoutMedia();
   if (S.view === 'detail' && wasMobile !== S.mobile) { renderDetail(S.cur); layoutDetail(); els.detail.classList.add('show'); }
 }
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(onResize, 80); });
