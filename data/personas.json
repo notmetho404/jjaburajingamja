@@ -29,6 +29,7 @@
       "role": "GUIDE",
       "work": "충격실화：가이드 급구",
       "workUrl": "https://share.crack.wrtn.ai/4o6j022",
+      "intro": "우이동에서부터 테미스까지 25년",
       "orbLabel": "HAN JIHO / HERMES",
       "theme": {
         "glow": "#F37021"
@@ -43,25 +44,7 @@
         "faceX": "center",
         "faceY": "middle",
         "faceSize": "large"
-      },
-      "gallery": [
-        {
-          "src": "/assets/도혁지호.png",
-          "label": "PORTRAIT",
-          "thumb": {
-            "x": 0.5,
-            "y": 0.36
-          }
-        },
-        {
-          "src": "/assets/도혁지호_키스.png",
-          "label": "STILL",
-          "thumb": {
-            "x": 0.42,
-            "y": 0.34
-          }
-        }
-      ]
+      }
     }
   ]
 }
