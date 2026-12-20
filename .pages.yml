@@ -54,63 +54,97 @@ content:
               - { name: glow, label: "지도 광원 색 (예: #d2308f)", type: string }
 
           - name: portrait
-            label: 세로 원화 (지도 원형 + 모바일 상세) — 필수
+            label: 세로 원화 (지도의 동그란 사진 + 모바일 상세) — 필수
             type: object
             fields:
               - { name: src, label: 이미지, type: image, required: true }
-              - name: crop
-                label: 합본에서 오려 쓸 때만 (원본 픽셀 영역)
-                type: object
-                fields:
-                  - { name: x, label: x, type: number }
-                  - { name: y, label: y, type: number }
-                  - { name: w, label: 너비, type: number }
-                  - { name: h, label: 높이, type: number }
-              - name: eye
-                label: 두 눈 위치 (이미지 대비 0~1)
-                type: object
-                fields:
-                  - { name: x, label: 가로 위치, type: number }
-                  - { name: y, label: 세로 위치, type: number }
-                  - { name: gap, label: 두 눈 사이 간격, type: number }
-              - name: orb
-                label: 지도 원 안 확대·눈 위치
-                type: object
-                fields:
-                  - { name: zoom, label: 확대 배율, type: number }
-                  - name: at
-                    label: 눈 위치
-                    type: object
-                    fields:
-                      - { name: x, label: 가로, type: number }
-                      - { name: y, label: 세로, type: number }
-              - name: mobileAt
-                label: 모바일 상세에서 눈 위치
-                type: object
-                fields:
-                  - { name: x, label: 가로, type: number }
-                  - { name: y, label: 세로, type: number }
-              - { name: maxUpscale, label: 저해상도일 때 최대 확대 배율, type: number }
+              - name: faceCode
+                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 에서 눈 두 곳을 클릭하고 복사해 붙여넣기"
+                type: string
+                description: "이 칸에 코드를 넣으면 아래 '어디쯤/크기' 선택은 무시되고 더 정확하게 맞춰집니다."
+              - name: faceX
+                label: "얼굴(눈)이 사진의 어디쯤? — 가로"
+                type: select
+                options:
+                  values:
+                  - { value: farleft, label: "왼쪽 끝" }
+                  - { value: left, label: "왼쪽" }
+                  - { value: center, label: "가운데" }
+                  - { value: right, label: "오른쪽" }
+                  - { value: farright, label: "오른쪽 끝" }
+              - name: faceY
+                label: "얼굴(눈)이 사진의 어디쯤? — 세로"
+                type: select
+                options:
+                  values:
+                  - { value: top, label: "맨 위 (전신 사진)" }
+                  - { value: upper, label: "위쪽 (상반신 사진)" }
+                  - { value: third, label: "위에서 1/3쯤 (얼굴 클로즈업)" }
+                  - { value: middle, label: "정가운데" }
+              - name: faceSize
+                label: "사진 속 얼굴 크기"
+                type: select
+                options:
+                  values:
+                  - { value: small, label: "작게 (전신 사진)" }
+                  - { value: medium, label: "보통 (상반신 사진)" }
+                  - { value: large, label: "크게 (얼굴 위주 사진)" }
+                  - { value: huge, label: "아주 크게 (얼굴이 화면을 꽉 채움)" }
+              - name: orbZoom
+                label: "지도 동그라미 안에서 얼굴 크기 (마음에 안 들 때만)"
+                type: select
+                options:
+                  values:
+                  - { value: smaller, label: "조금 작게" }
+                  - { value: normal, label: "보통" }
+                  - { value: larger, label: "조금 더 크게" }
+                  - { value: much, label: "많이 크게" }
+              - { name: crop, label: 합본 오려 쓰기 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number }, { name: w, type: number }, { name: h, type: number } ] }
+              - { name: eye, label: 눈 좌표 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number }, { name: gap, type: number } ] }
+              - { name: orb, label: 원 안 배치 (고급), type: object, hidden: true, fields: [ { name: zoom, type: number }, { name: at, type: object, fields: [ { name: x, type: number }, { name: y, type: number } ] } ] }
+              - { name: mobileAt, label: 모바일 배치 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number } ] }
+              - { name: maxUpscale, label: 확대 한도 (고급), type: number, hidden: true }
 
           - name: wide
             label: 가로 화보 (없으면 비워 두세요)
             type: object
             fields:
               - { name: src, label: 이미지, type: image }
-              - name: eye
-                label: 두 눈 위치 (이미지 대비 0~1)
-                type: object
-                fields:
-                  - { name: x, label: 가로 위치, type: number }
-                  - { name: y, label: 세로 위치, type: number }
-                  - { name: gap, label: 두 눈 사이 간격, type: number }
-              - name: at
-                label: 화면에서 눈을 놓을 위치
-                type: object
-                fields:
-                  - { name: x, label: 가로, type: number }
-                  - { name: y, label: 세로, type: number }
-              - { name: zoom, label: 확대 배율, type: number }
+              - name: faceCode
+                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 에서 눈 두 곳을 클릭하고 복사해 붙여넣기"
+                type: string
+                description: "이 칸에 코드를 넣으면 아래 '어디쯤/크기' 선택은 무시되고 더 정확하게 맞춰집니다."
+              - name: faceX
+                label: "얼굴(눈)이 사진의 어디쯤? — 가로"
+                type: select
+                options:
+                  values:
+                  - { value: farleft, label: "왼쪽 끝" }
+                  - { value: left, label: "왼쪽" }
+                  - { value: center, label: "가운데" }
+                  - { value: right, label: "오른쪽" }
+                  - { value: farright, label: "오른쪽 끝" }
+              - name: faceY
+                label: "얼굴(눈)이 사진의 어디쯤? — 세로"
+                type: select
+                options:
+                  values:
+                  - { value: top, label: "맨 위 (전신 사진)" }
+                  - { value: upper, label: "위쪽 (상반신 사진)" }
+                  - { value: third, label: "위에서 1/3쯤 (얼굴 클로즈업)" }
+                  - { value: middle, label: "정가운데" }
+              - name: faceSize
+                label: "사진 속 얼굴 크기"
+                type: select
+                options:
+                  values:
+                  - { value: small, label: "작게 (전신 사진)" }
+                  - { value: medium, label: "보통 (상반신 사진)" }
+                  - { value: large, label: "크게 (얼굴 위주 사진)" }
+                  - { value: huge, label: "아주 크게 (얼굴이 화면을 꽉 채움)" }
+              - { name: eye, label: 눈 좌표 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number }, { name: gap, type: number } ] }
+              - { name: at, label: 배치 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number } ] }
+              - { name: zoom, label: 확대 (고급), type: number, hidden: true }
 
           - name: gallery
             label: 미디어 사진들
@@ -120,16 +154,18 @@ content:
               - { name: src, label: 이미지, type: image }
               - { name: label, label: 작은 이름표 (영문), type: string }
               - name: crop
-                label: 합본에서 오려 쓸 때만
+                label: 합본에서 오려 쓸 때만 (고급)
                 type: object
+                hidden: true
                 fields:
                   - { name: x, label: x, type: number }
                   - { name: y, label: y, type: number }
                   - { name: w, label: 너비, type: number }
                   - { name: h, label: 높이, type: number }
               - name: thumb
-                label: 작은 사진에서 보일 중심
+                label: 작은 사진에서 보일 중심 (고급)
                 type: object
+                hidden: true
                 fields:
                   - { name: x, label: 가로, type: number }
                   - { name: y, label: 세로, type: number }

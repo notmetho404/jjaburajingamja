@@ -114,7 +114,13 @@ function buildOrbs() {
     const par = el('span', 'orb-par'), flt = el('span', 'orb-float');
     const disc = el('span', 'orb-disc');
     const spec = orbSpec(p); const o = spec.orb || {};
-    const { fr, pl } = frame(spec, 1, 1, { zoom: o.zoom || 1, at: o.at || spec.eye || { x: .5, y: .4 } });
+    let zoom = o.zoom, at = o.at;
+    if (!zoom || !at) {                              // 원 안 배치 자동: 두 눈 간격이 원 지름의 약 24%가 되도록
+      const g = geomOf(spec), gapW = (spec.eye && spec.eye.gap) || .15, ar = g.cw / g.ch;
+      zoom = zoom || clamp(.24 / gapW / Math.max(1, ar) * (spec.orbScale || 1), 1, 3.5);
+      at = at || { x: .5, y: .45 };
+    }
+    const { fr, pl } = frame(spec, 1, 1, { zoom, at });
     orbPlace[i] = pl; disc.appendChild(fr);
     const ring = el('span', 'orb-ring');
     // 위쪽 원호를 따르는 영문명
@@ -314,7 +320,7 @@ function renderDetail(i) {
   buildPols(i);
 
   // 이미지
-  const spec = heroSpec(p); D.img.src = spec.src; D.img.alt = '';
+  const spec = S.mobile ? orbSpec(p) : heroSpec(p); D.img.src = spec.src; D.img.alt = '';
 }
 function syncTagsSlot() {
   const p = P[S.cur]; const tagsOn = (p.tags || []).length > 0;

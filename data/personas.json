@@ -35,35 +35,13 @@
       },
       "portrait": {
         "src": "/assets/한지호_전신_2.png",
-        "eye": {
-          "x": 0.5,
-          "y": 0.346,
-          "gap": 0.197
-        },
-        "orb": {
-          "zoom": 1.33,
-          "at": {
-            "x": 0.5,
-            "y": 2.45
-          }
-        },
-        "mobileAt": {
-          "x": 0.5,
-          "y": 0.38
-        }
+        "faceCode": "0.379, 0.209, 0.080"
       },
       "wide": {
         "src": "/assets/한지호_즐거움-1.png",
-        "eye": {
-          "x": 0.405,
-          "y": 0.284,
-          "gap": 0.072
-        },
-        "at": {
-          "x": 0.62,
-          "y": 0.3
-        },
-        "zoom": 1
+        "faceX": "center",
+        "faceY": "middle",
+        "faceSize": "large"
       },
       "gallery": [
         {

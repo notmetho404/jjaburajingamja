@@ -144,6 +144,18 @@
     }
     return o;
   }
+  /* 편집기에서 "말"로 고른 얼굴 위치·크기를 눈 좌표로 바꿉니다. 고르지 않았으면 기존 숫자(eye 등)를 그대로 씁니다. */
+  var FX = { farleft: .2, left: .36, center: .5, right: .64, farright: .8 }, FY = { top: .09, upper: .22, third: .36, middle: .5 },
+      FS = { small: .06, medium: .12, large: .2, huge: .28 }, OZ = { smaller: .8, normal: 1, larger: 1.25, much: 1.6 };
+  function framed(s) {
+    if (!s || !s.src || !(s.faceCode || s.faceX || s.faceY || s.faceSize || s.orbZoom)) return;
+    var w = s.crop ? s.crop.w : s.w, h = s.crop ? s.crop.h : s.h; if (!w || !h) return;
+    var c = typeof s.faceCode === 'string' ? s.faceCode.split(/[\s,]+/).filter(Boolean).map(Number) : [];
+    if (c.length === 3 && c.every(function (n) { return n > 0 && n < 1; })) s.eye = { x: c[0], y: c[1], gap: c[2] };   // 도우미 페이지에서 복사한 코드가 우선
+    else s.eye = { x: FX[s.faceX] || .5, y: FY[s.faceY] || .3, gap: Math.min(.6, (FS[s.faceSize] || FS.medium) * Math.sqrt(w * h) / w) };
+    s.orbScale = OZ[s.orbZoom] || 1;
+    delete s.orb; delete s.mobileAt; delete s.panelAt; delete s.at; delete s.zoom;
+  }
   function boot(d) {
     d = clean(d || {});
     d.personas = (d.personas || []).filter(function (p) { return p && p.id; });
@@ -169,6 +181,7 @@
     }
     if (typeof st.backgroundDim === 'number' && st.backgroundDim >= 0 && st.backgroundDim <= 1) root.setProperty('--bg-dim', st.backgroundDim);
     Promise.all(jobs).then(function () {
+      P.forEach(function (p) { framed(p.portrait); framed(p.wide); });
       window.SITE = d.site || {}; window.PERSONAS = P;
       document.body.appendChild(add('js/app.js'));
     });
