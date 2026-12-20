@@ -1,26 +1,4 @@
 {
-  "site": {
-    "background": "/assets/배경2.png",
-    "backgroundDim": 0.78,
-    "brand": "AFTERIMAGE",
-    "title1": "Atlas",
-    "title2": "of selves",
-    "owner": "JJABURAJINGAMJA",
-    "series": "NIGHT ORBIT",
-    "tagline": [
-      "두 개의 이름,",
-      "서로 다른 두 삶."
-    ],
-    "guide": "인물을 골라 궤도를 따라가세요.",
-    "centerLabel": "궤도의 중심",
-    "next": "다음 인물",
-    "back": "전체 지도",
-    "mediaTitle": "Media",
-    "mediaLabel": "미디어",
-    "singlePhotoLabel": "대표 사진",
-    "creditLabel": "PROMPT CREDIT",
-    "close": "닫기"
-  },
   "personas": [
     {
       "id": "han-jiho",

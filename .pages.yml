@@ -5,36 +5,38 @@ media:
   output: /assets
 
 content:
-  - name: archive
-    label: 인물 · 사이트 문구
+  - name: site
+    label: 사이트 문구 (제목·버튼·배경)
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - { name: background, label: 홈페이지 배경 사진, type: image }
+      - { name: backgroundDim, label: "배경 어둡기 (0=원본 그대로 ~ 1=거의 검정, 기본 0.78)", type: number }
+      - { name: brand, label: 왼쪽 위 로고, type: string }
+      - { name: title1, label: 지도 큰 제목 1줄, type: string }
+      - { name: title2, label: 지도 큰 제목 2줄, type: string }
+      - { name: owner, label: 오른쪽 위 이름, type: string }
+      - { name: series, label: 하단 시리즈명, type: string }
+      - { name: tagline, label: 태그라인 (한 줄씩), type: string, list: true }
+      - { name: guide, label: 안내 문구, type: string }
+      - { name: centerLabel, label: 궤도 중심 문구, type: string }
+      - { name: next, label: 다음 인물 버튼, type: string }
+      - { name: back, label: 전체 지도 버튼, type: string }
+      - { name: mediaTitle, label: 미디어 화면 제목, type: string }
+      - { name: mediaLabel, label: 미디어 버튼 이름, type: string }
+      - { name: singlePhotoLabel, label: 사진 한 장일 때 이름, type: string }
+      - { name: creditLabel, label: 크레딧 링크 글자 (기본 PROMPT CREDIT), type: string }
+      - { name: close, label: 닫기 버튼, type: string }
+
+  - name: personas
+    label: 인물 (순서대로 01, 02 …)
     type: file
     path: data/personas.json
     format: json
     fields:
-      - name: site
-        label: 사이트 문구
-        type: object
-        fields:
-          - { name: background, label: 홈페이지 배경 사진, type: image }
-          - { name: backgroundDim, label: "배경 어둡기 (0=원본 그대로 ~ 1=거의 검정, 기본 0.78)", type: number }
-          - { name: brand, label: 왼쪽 위 로고, type: string }
-          - { name: title1, label: 지도 큰 제목 1줄, type: string }
-          - { name: title2, label: 지도 큰 제목 2줄, type: string }
-          - { name: owner, label: 오른쪽 위 이름, type: string }
-          - { name: series, label: 하단 시리즈명, type: string }
-          - { name: tagline, label: 태그라인 (한 줄씩), type: string, list: true }
-          - { name: guide, label: 안내 문구, type: string }
-          - { name: centerLabel, label: 궤도 중심 문구, type: string }
-          - { name: next, label: 다음 인물 버튼, type: string }
-          - { name: back, label: 전체 지도 버튼, type: string }
-          - { name: mediaTitle, label: 미디어 화면 제목, type: string }
-          - { name: mediaLabel, label: 미디어 버튼 이름, type: string }
-          - { name: singlePhotoLabel, label: 사진 한 장일 때 이름, type: string }
-          - { name: creditLabel, label: 크레딧 링크 글자 (기본 PROMPT CREDIT), type: string }
-          - { name: close, label: 닫기 버튼, type: string }
-
       - name: personas
-        label: 인물 (순서대로 01, 02 …)
+        label: 인물 목록 (순서대로 01, 02 …)
         type: object
         list: true
         fields:
