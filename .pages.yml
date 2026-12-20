@@ -30,6 +30,7 @@ content:
           - { name: mediaTitle, label: 미디어 화면 제목, type: string }
           - { name: mediaLabel, label: 미디어 버튼 이름, type: string }
           - { name: singlePhotoLabel, label: 사진 한 장일 때 이름, type: string }
+          - { name: creditLabel, label: 크레딧 링크 글자 (기본 PROMPT CREDIT), type: string }
           - { name: close, label: 닫기 버튼, type: string }
 
       - name: personas
@@ -153,6 +154,7 @@ content:
             fields:
               - { name: src, label: 이미지, type: image }
               - { name: label, label: 작은 이름표 (영문), type: string }
+              - { name: credit, label: "프롬프트 크레딧 링크 (선택, https://… — 있으면 사진 오른쪽 아래에 PROMPT CREDIT ↗ 표시)", type: string }
               - name: crop
                 label: 합본에서 오려 쓸 때만 (고급)
                 type: object

@@ -19,6 +19,7 @@ window.NIGHT_ORBIT_DATA = {
     "mediaTitle": "Media",
     "mediaLabel": "미디어",
     "singlePhotoLabel": "대표 사진",
+    "creditLabel": "PROMPT CREDIT",
     "close": "닫기"
   },
   "personas": [
@@ -35,11 +36,11 @@ window.NIGHT_ORBIT_DATA = {
         "glow": "#F37021"
       },
       "portrait": {
-        "src": "/assets/한지호_전신_2.png",
-        "faceCode": "0.379, 0.209, 0.080"
+        "src": "/assets/한지호-1.png",
+        "faceCode": "0.500, 0.300, 0.202"
       },
       "wide": {
-        "src": "/assets/한지호_즐거움-1.png",
+        "src": "/assets/한지호_배경.png",
         "faceX": "center",
         "faceY": "middle",
         "faceSize": "large"

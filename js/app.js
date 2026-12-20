@@ -580,7 +580,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* ==========================================================================
    미디어
    ========================================================================== */
-const X = { stage: $('#x-stage'), view: $('#x-view'), thumbs: $('#x-thumbs'), cap: $('#x-cap'), prev: $('#x-prev'), next: $('#x-next'), pslot: $('#x-player-slot') };
+const X = { stage: $('#x-stage'), view: $('#x-view'), thumbs: $('#x-thumbs'), cap: $('#x-cap'), capbar: $('#x-capbar'), credit: $('#x-credit'), prev: $('#x-prev'), next: $('#x-next'), pslot: $('#x-player-slot') };
 let xItems = [];
 
 function renderMedia(i, sel = 0) {
@@ -607,6 +607,10 @@ function setMedia(n, first) {
     x.th.classList.toggle('on', k === n); x.th.setAttribute('aria-current', k === n ? 'true' : 'false');
   });
   X.cap.textContent = `${pad(n + 1)}   /   ${xItems[n].spec.label || ''}`;
+  const cr = String(xItems[n].spec.credit || '').trim();           // 프롬프트 크레딧 링크 (http/https만)
+  if (/^https?:\/\//i.test(cr)) { X.credit.href = cr; X.credit.textContent = `${SITE.creditLabel || 'PROMPT CREDIT'} ↗`; X.credit.hidden = false; }
+  else { X.credit.hidden = true; X.credit.removeAttribute('href'); }
+  if (xItems[n].w) X.capbar.style.setProperty('--cw', xItems[n].w + 'px');
   X.prev.disabled = n === 0; X.next.disabled = n === xItems.length - 1;
   if (xItems.length > 1) {   // 목록 안에서만 가로 스크롤(페이지가 움직이지 않게)
     const th = xItems[n].th, box = X.thumbs;
@@ -625,7 +629,8 @@ function layoutMedia() {
     x.w = w; x.h = h; maxH = Math.max(maxH, h);
     x.slide.style.setProperty('--pw', w + 'px'); x.slide.style.setProperty('--ph', h + 'px');
   });
-  X.stage.style.flex = 'none'; X.stage.style.height = maxH + 'px';  // 사진 바로 아래에 목록이 붙도록
+  X.stage.style.flex = 'none'; X.stage.style.height = maxH + 'px';
+  const cur = xItems[S.mediaSel]; if (cur) X.capbar.style.setProperty('--cw', cur.w + 'px');  // 사진 바로 아래에 목록이 붙도록
 }
 function mountXPlayer() {
   const p = P[S.cur]; X.pslot.innerHTML = '';
@@ -644,7 +649,7 @@ X.stage.addEventListener('pointerup', e => {
 // 사진·목록·버튼 바깥(어두운 배경)을 누르면 닫기
 els.media.addEventListener('click', e => {
   if (dragged || S.view !== 'media') return;
-  if (!e.target.closest('.x-slide, .x-arrow, .x-th, .x-player-slot, .x-close, .x-cap')) closeMedia();
+  if (!e.target.closest('.x-slide, .x-arrow, .x-th, .x-player-slot, .x-close, .x-capbar')) closeMedia();
 });
 if (window.ResizeObserver) new ResizeObserver(() => { if (S.view === 'media') layoutMedia(); }).observe(X.pslot);   // 플레이어가 나타나면 사진 크기를 다시 맞춤
 X.stage.addEventListener('pointercancel', () => { swipe = null; });

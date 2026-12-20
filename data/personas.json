@@ -18,6 +18,7 @@
     "mediaTitle": "Media",
     "mediaLabel": "미디어",
     "singlePhotoLabel": "대표 사진",
+    "creditLabel": "PROMPT CREDIT",
     "close": "닫기"
   },
   "personas": [
