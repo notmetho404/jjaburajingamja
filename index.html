@@ -154,10 +154,14 @@
     if (!s || !s.src || !(s.faceCode || s.faceX || s.faceY || s.faceSize || s.orbZoom)) return;
     var w = s.crop ? s.crop.w : s.w, h = s.crop ? s.crop.h : s.h; if (!w || !h) return;
     var c = typeof s.faceCode === 'string' ? s.faceCode.split(/[\s,]+/).filter(Boolean).map(Number) : [];
-    if (c.length === 3 && c.every(function (n) { return n > 0 && n < 1; })) s.eye = { x: c[0], y: c[1], gap: c[2] };   // 도우미 페이지에서 복사한 코드가 우선
-    else s.eye = { x: FX[s.faceX] || .5, y: FY[s.faceY] || .3, gap: Math.min(.6, (FS[s.faceSize] || FS.medium) * Math.sqrt(w * h) / w) };
+    var in01 = function (n) { return n > 0 && n < 1; }, six = null;
+    if ((c.length === 3 || c.length === 6) && c.slice(0, 3).every(in01)) {
+      s.eye = { x: c[0], y: c[1], gap: c[2] };                       // 도우미 페이지에서 복사한 코드가 우선
+      if (c.length === 6 && c[3] >= 1 && c[3] <= 4 && in01(c[4]) && in01(c[5])) six = { zoom: c[3], at: { x: c[4], y: c[5] } };   // 가로 화보(상세 배경)용
+    } else s.eye = { x: FX[s.faceX] || .5, y: FY[s.faceY] || .3, gap: Math.min(.6, (FS[s.faceSize] || FS.medium) * Math.sqrt(w * h) / w) };
     s.orbScale = OZ[s.orbZoom] || 1;
     delete s.orb; delete s.mobileAt; delete s.panelAt; delete s.at; delete s.zoom;
+    if (six) { s.zoom = six.zoom; s.at = six.at; }
   }
   function boot(d) {
     d = clean(d || {});
