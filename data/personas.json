@@ -1,6 +1,27 @@
 {
   "personas": [
     {
+      "id": "han-yeoul",
+      "nameKo": "한여울",
+      "nameEn": "Han Yeoul",
+      "worldview": "THEMIS",
+      "role": "SENTINEL",
+      "work": "충격실화：가이드 급구",
+      "workUrl": "https://share.crack.wrtn.ai/4o6j022",
+      "orbLabel": "Han Yeoul / Oceanus",
+      "theme": {
+        "glow": "#B4C6D4"
+      },
+      "portrait": {
+        "src": "/assets/한여울.png",
+        "faceCode": "0.428, 0.198, 0.150"
+      },
+      "wide": {
+        "src": "/assets/한여울_배경.png",
+        "faceCode": "0.505, 0.367, 0.140, 1.000, 0.620, 0.300"
+      }
+    },
+    {
       "id": "han-jiho",
       "nameKo": "한지호",
       "nameEn": "Han Jiho",
@@ -41,27 +62,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "han-yeoul",
-      "nameKo": "한여울",
-      "nameEn": "Han Yeoul",
-      "worldview": "THEMIS",
-      "role": "SENTINEL",
-      "work": "충격실화：가이드 급구",
-      "workUrl": "https://share.crack.wrtn.ai/4o6j022",
-      "orbLabel": "Han Yeoul / Oceanus",
-      "theme": {
-        "glow": "#B4C6D4"
-      },
-      "portrait": {
-        "src": "/assets/한여울.png",
-        "faceCode": "0.428, 0.198, 0.150"
-      },
-      "wide": {
-        "src": "/assets/한여울_배경.png",
-        "faceCode": "0.505, 0.367, 0.140, 1.000, 0.620, 0.300"
-      }
     }
   ]
 }
