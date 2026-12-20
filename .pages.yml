@@ -59,7 +59,7 @@ content:
             fields:
               - { name: src, label: 이미지, type: image, required: true }
               - name: faceCode
-                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 에서 눈 두 곳을 클릭하고 복사해 붙여넣기"
+                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 에서 사진을 끌어 맞추고 복사해 붙여넣기"
                 type: string
                 description: "이 칸에 코드를 넣으면 아래 '어디쯤/크기' 선택은 무시되고 더 정확하게 맞춰집니다."
               - name: faceX
@@ -111,7 +111,7 @@ content:
             fields:
               - { name: src, label: 이미지, type: image }
               - name: faceCode
-                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 에서 눈 두 곳을 클릭하고 복사해 붙여넣기"
+                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 에서 사진을 끌어 맞추고 복사해 붙여넣기"
                 type: string
                 description: "이 칸에 코드를 넣으면 아래 '어디쯤/크기' 선택은 무시되고 더 정확하게 맞춰집니다."
               - name: faceX
