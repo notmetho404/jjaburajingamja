@@ -38,7 +38,7 @@
         "faceCode": "0.500, 0.300, 0.202"
       },
       "wide": {
-        "src": "/assets/한지호_즐거움-1.png",
+        "src": "/assets/한지호_배경.png",
         "faceX": "center",
         "faceY": "middle",
         "faceSize": "large"
