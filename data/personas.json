@@ -26,8 +26,8 @@
       "id": "han-jiho",
       "nameKo": "한지호",
       "nameEn": "Han Jiho",
-      "worldview": "테미스",
-      "role": "가이드",
+      "worldview": "THEMIS",
+      "role": "Guide",
       "work": "충격실화：가이드 급구",
       "workUrl": "https://share.crack.wrtn.ai/4o6j022",
       "orbLabel": "HAN JIHO / HERMES",
@@ -62,6 +62,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "han-yeoul",
+      "nameKo": "한여울",
+      "nameEn": "Han Yeoul",
+      "worldview": "THEMIS",
+      "role": "Sentinel",
+      "work": "충격실화：가이드 급구",
+      "workUrl": "https://share.crack.wrtn.ai/4o6j022",
+      "orbLabel": "Han Yeoul / Oceanus",
+      "theme": {
+        "glow": "#B4C6D4"
+      },
+      "portrait": {
+        "src": "/assets/한여울.png",
+        "faceCode": "0.428, 0.198, 0.150"
+      },
+      "wide": {
+        "src": "/assets/한여울_배경.png"
+      }
     }
   ]
 }
