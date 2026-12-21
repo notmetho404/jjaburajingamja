@@ -50,6 +50,30 @@
         "faceY": "middle",
         "faceSize": "large"
       }
+    },
+    {
+      "id": "seonu",
+      "nameKo": "선우",
+      "nameEn": "Seonu",
+      "worldview": "THEMIS",
+      "role": "CAT",
+      "work": "충격실화：가이드 급구",
+      "workUrl": "https://share.crack.wrtn.ai/4o6j022",
+      "ddayLabel": "도혁의 상전🐈‍⬛",
+      "ddayDate": "2026-12-11",
+      "intro": "반 년 째 상전 노릇\n♂ · 3세 · 28세 · 174cm\n고양이 수인 · 봄베이",
+      "orbLabel": "SEON U / CAT",
+      "theme": {
+        "glow": "#8A9099"
+      },
+      "portrait": {
+        "src": "/assets/선우.png",
+        "faceCode": "0.523, 0.262, 0.188"
+      },
+      "wide": {
+        "src": "/assets/선우_배경.png",
+        "faceCode": "0.468, 0.425, 0.140, 1.000, 0.620, 0.300"
+      }
     }
   ]
 }
