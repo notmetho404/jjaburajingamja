@@ -280,12 +280,25 @@ window.addEventListener('pointermove', e => {
    ========================================================================== */
 const D = {
   name: $('#d-name'), n1: $('#d-name .n1'), n2: $('#d-name .n2'),
-  ko: $('.ko-name'), wv: $('.ko-wv'), role: $('.ko-role'), meta: $('.ko-meta'), work: $('.d-work'),
+  ko: $('.ko-name'), wv: $('.ko-wv'), role: $('.ko-role'), meta: $('.ko-meta'), work: $('.d-work'), day: $('.d-day'),
   intro: $('#d-intro'), more: $('#d-more'), tags: $('.d-tags'), pslot: $('#d-player-slot'), media: $('#d-media'),
   count: $('#d-count'), content: $('.d-content'), img: $('#d-img img')
 };
 let heroInfo = null;
 let introOpen = false;
+
+/* 디데이: ddayDate(YYYY-MM-DD) 기준, 한국 날짜로 계산. 지난 날이면 D+N, 앞으로면 D-N, 당일은 D-DAY. 색은 인물 광원색(theme.glow). */
+function renderDay(p) {
+  const d = D.day, m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(p.ddayDate || ''));
+  if (!m) { d.hidden = true; return; }
+  const t = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()).split('-').map(Number);
+  const n = Math.round((Date.UTC(t[0], t[1] - 1, t[2]) - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 86400000);
+  d.querySelector('.dd-n').textContent = n === 0 ? 'D-DAY' : (n > 0 ? 'D+' + n : 'D-' + (-n));
+  d.querySelector('.dd-l').textContent = p.ddayLabel || '';
+  const g = p.theme && /^#[0-9a-f]{3,8}$/i.test(p.theme.glow || '') ? p.theme.glow : '';
+  d.style.setProperty('--dd', g || 'var(--lime)');
+  d.hidden = false;
+}
 
 function renderDetail(i) {
   const p = P[i]; S.cur = i; introOpen = false;
@@ -302,6 +315,7 @@ function renderDetail(i) {
     if (p.workUrl) { const a = el('a'); a.href = p.workUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.work + ' ↗'; D.work.appendChild(a); }
     else D.work.textContent = p.work;
   } else D.work.hidden = true;
+  renderDay(p);
   D.intro.textContent = p.intro || ''; D.intro.classList.add('clamp'); D.intro.style.maxHeight = '';
   D.more.hidden = true; D.more.textContent = '더 읽기';
   D.count.textContent = `${pad(i + 1)}  /  ${pad(N)}`;

@@ -47,6 +47,8 @@ content:
           - { name: role, label: 역할·직업, type: string }
           - { name: work, label: 작품명, type: string }
           - { name: workUrl, label: 작품 링크 (선택), type: string }
+          - { name: ddayLabel, label: "디데이 이름 (선택, 예: 처음 만난 날)", type: string }
+          - { name: ddayDate, label: "디데이 기준 날짜 (선택 — 지난 날이면 D+, 앞날이면 D-)", type: date }
           - { name: intro, label: 소개글 (줄바꿈 가능), type: text }
           - { name: tags, label: 태그, type: string, list: true }
           - { name: orbLabel, label: 지도 원호 문구 (영문), type: string }
