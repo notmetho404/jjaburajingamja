@@ -22,7 +22,13 @@
       "wide": {
         "src": "/assets/한여울_배경.png",
         "faceCode": "0.505, 0.367, 0.140, 1.000, 0.620, 0.300"
-      }
+      },
+      "gallery": [
+        {
+          "src": "/assets/여울_충전.png",
+          "credit": "https://x.com/leftbypeace/status/2134992991458824593"
+        }
+      ]
     },
     {
       "id": "han-jiho",
@@ -49,7 +55,13 @@
         "faceX": "center",
         "faceY": "middle",
         "faceSize": "large"
-      }
+      },
+      "gallery": [
+        {
+          "src": "/assets/지호_충전.png",
+          "credit": "https://x.com/leftbypeace/status/2134992991458824593"
+        }
+      ]
     },
     {
       "id": "seonu",
@@ -73,7 +85,13 @@
       "wide": {
         "src": "/assets/선우_배경.png",
         "faceCode": "0.468, 0.425, 0.140, 1.000, 0.620, 0.300"
-      }
+      },
+      "gallery": [
+        {
+          "src": "/assets/선우_충전-1.png",
+          "credit": "https://x.com/leftbypeace/status/2134992991458824593"
+        }
+      ]
     }
   ]
 }
