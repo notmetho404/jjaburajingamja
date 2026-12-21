@@ -167,6 +167,8 @@ function buildDots(nav, cb) {
 function markDots(nav, i) { $$('button', nav).forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false')); }
 
 const MAP_SLOTS = [[.514, .548], [.804, .325], [.66, .82], [.935, .68], [.37, .17], [.17, .93]];   // 3명째부터는 자동 배치 (인물별 map:{x,y} 로 직접 지정 가능)
+const MAP_SLOTS_3 = [[.56, .5], [.84, .32], [.35, .615]];            // 3명일 때는 위아래 여유가 좁아 가로로 펼쳐 둠 (원이 작아지지 않게)
+const MAP_SLOTS_M3 = [[.3, .52], [.72, .39], [.62, .665]];
 const MAP_SLOTS_M = [[.32, .608], [.726, .408], [.74, .74], [.2, .36], [.78, .1]];
 
 function pairParamsMap() {
@@ -201,7 +203,7 @@ function layoutMap() {
   S.u = mobile ? Math.min(W / 390, H / 844) : Math.min(W / 1200, H / 800);
   html.style.setProperty('--H', H + 'px');
   const u = S.u;
-  const slots = mobile ? MAP_SLOTS_M : MAP_SLOTS;
+  const slots = mobile ? (N === 3 ? MAP_SLOTS_M3 : MAP_SLOTS_M) : (N === 3 ? MAP_SLOTS_3 : MAP_SLOTS);
   const dA = mobile ? Math.min(W * .5, 198 * u) : 308 * u, dI = mobile ? Math.min(W * .364, 142 * u) : 220 * u;
   const pos = P.map((p, i) => {
     if (p.map) return { x: p.map.x * W, y: p.map.y * H };
