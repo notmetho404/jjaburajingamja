@@ -704,15 +704,21 @@ async function hideMedia(instant) {
    오디오 · 플레이어 (사용자가 재생을 눌러야만 시작, 인스턴스는 하나)
    ========================================================================== */
 const ICON_PLAY = '<svg class="i-play" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 0.6 9.4 6 1 11.4z"/></svg><svg class="i-pause" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 0.5h2.8v11H1zM6.2 0.5H9v11H6.2z"/></svg>';
+const ICON_VOL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="v-sp" d="M2 6h2.6L8 3v10L4.6 10H2z"/><path class="v-w1" d="M10.2 5.8a3.2 3.2 0 0 1 0 4.4"/><path class="v-w2" d="M11.9 3.9a5.9 5.9 0 0 1 0 8.2"/><path class="v-x" d="M10.4 6l3.6 4M14 6l-3.6 4"/></svg>';
 const fmt = s => { if (!isFinite(s)) return '--:--'; s = Math.max(0, Math.round(s)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; };
 
 const AUD = {
   a: null, idx: -1, state: 'none', dur: 0, peaks: null, uis: new Set(), token: 0,
+  vol: (() => { try { const v = parseFloat(localStorage.getItem('nightorbit.vol')); return isFinite(v) ? clamp(v, 0, 1) : .8; } catch (e) { return .8; } })(),
+  muted: false,
+  setVol(v) { this.vol = clamp(v, 0, 1); this.muted = this.vol === 0 ? true : false; this.applyVol(); try { localStorage.setItem('nightorbit.vol', String(this.vol || .8)); } catch (e) {} this.uis.forEach(u => u.sync()); },
+  toggleMute() { this.muted = !this.muted; if (!this.muted && this.vol === 0) this.vol = .6; this.applyVol(); this.uis.forEach(u => u.sync()); },
+  applyVol() { if (this.a) this.a.volume = this.muted ? 0 : this.vol; },
   attach(i) {
     if (this.idx === i && this.a) return;
     this.release(); const t = P[i].track; if (!t || !t.src) return;
     this.idx = i; this.state = 'loading'; const tok = ++this.token;
-    const a = new Audio(); a.preload = 'metadata'; this.a = a;
+    const a = new Audio(); a.preload = 'metadata'; this.a = a; this.applyVol();
     a.addEventListener('loadedmetadata', () => {
       if (tok !== this.token) return;
       this.dur = a.duration; this.analyze(t.src, tok).then(() => { if (tok !== this.token) return; this.state = 'ready'; this.uis.forEach(u => u.sync(true)); syncTagsSlot(); });
@@ -753,11 +759,28 @@ const AUD = {
     const t = P[i].track; const self = this;
     const root = el('div', 'player'); root.hidden = true;
     root.innerHTML = `<button type="button" class="pl-btn" aria-label="재생">${ICON_PLAY}</button>
-      <div class="pl-main"><div class="pl-row"><span class="pl-title"></span><span class="pl-time">--:--</span></div>
+      <div class="pl-main"><div class="pl-row"><span class="pl-title"></span>
+        <span class="pl-tools"><span class="pl-volbox"><button type="button" class="pl-vol" aria-label="음소거">${ICON_VOL}</button><input class="pl-volr" type="range" min="0" max="100" step="1" value="80" aria-label="볼륨"></span><button type="button" class="pl-lyr" aria-expanded="false" hidden>가사</button></span>
+        <span class="pl-time">--:--</span></div>
       <div class="pl-wave" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
-      <input class="pl-seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치" hidden></div>`;
+      <input class="pl-seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치" hidden></div>
+      <div class="pl-lyrics" role="dialog" aria-label="가사" hidden><div class="pl-ly-h"><b class="pl-ly-t"></b><button type="button" class="pl-ly-x" aria-label="가사 닫기">×</button></div><div class="pl-ly-b" tabindex="0"></div></div>`;
     const btn = $('.pl-btn', root), title = $('.pl-title', root), time = $('.pl-time', root), wave = $('.pl-wave', root), cv = $('canvas', wave), seek = $('.pl-seek', root);
     title.textContent = t.title || '';
+    const vbtn = $('.pl-vol', root), vr = $('.pl-volr', root), lbtn = $('.pl-lyr', root), lyp = $('.pl-lyrics', root), lyb = $('.pl-ly-b', root);
+    const lyrics = String(t.lyrics || '').replace(/\r\n?/g, '\n').trim();
+    $('.pl-ly-t', root).textContent = t.title || '';
+    if (lyrics) { lyb.textContent = lyrics; lbtn.hidden = false; }
+    const setLy = on => { lyp.hidden = !on; lbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); root.classList.toggle('ly-open', on); if (on) lyb.scrollTop = 0; };
+    lbtn.addEventListener('click', () => setLy(lyp.hidden));
+    $('.pl-ly-x', root).addEventListener('click', () => setLy(false));
+    const onDoc = e => { if (!lyp.hidden && !root.contains(e.target)) setLy(false); };
+    const onKey = e => { if (e.key === 'Escape' && !lyp.hidden) { e.stopImmediatePropagation(); e.preventDefault(); setLy(false); } };
+    document.addEventListener('pointerdown', onDoc, true); document.addEventListener('keydown', onKey, true);
+    lyp.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+    vbtn.addEventListener('click', () => self.toggleMute());
+    vr.addEventListener('input', () => self.setVol(vr.value / 100));
+    vr.addEventListener('keydown', e => e.stopPropagation());
     let mode = 'wave', ro = null, drag = false;
     const draw = () => {
       const w = wave.clientWidth, h = wave.clientHeight; if (!w || !h) return; const dpr = Math.min(2, devicePixelRatio || 1);
@@ -784,11 +807,14 @@ const AUD = {
         const a = self.a, playing = a && !a.paused; root.classList.toggle('playing', !!playing);
         btn.setAttribute('aria-label', playing ? '일시정지' : '재생');
         time.textContent = fmt(self.dur); // 실제 길이 (오른쪽)
+        const vv = self.muted ? 0 : self.vol; root.classList.toggle('muted', vv === 0); root.classList.toggle('vol-low', vv > 0 && vv < .5);
+        if (document.activeElement !== vr) vr.value = Math.round(vv * 100); vr.style.setProperty('--p', Math.round(vv * 100) + '%');
+        vbtn.setAttribute('aria-label', vv === 0 ? '음소거 해제' : '음소거');
         const r = self.dur ? a.currentTime / self.dur : 0;
         if (mode === 'wave') { draw(); wave.setAttribute('aria-valuenow', Math.round(r * 100)); }
         else if (!drag) { seek.value = Math.round(r * 1000); seek.style.setProperty('--p', (r * 100) + '%'); }
       },
-      destroy() { if (ro) ro.disconnect(); root.remove(); }
+      destroy() { if (ro) ro.disconnect(); document.removeEventListener('pointerdown', onDoc, true); document.removeEventListener('keydown', onKey, true); root.remove(); }
     };
     btn.addEventListener('click', () => self.toggle());
     const seekFromEvent = e => { const b = wave.getBoundingClientRect(); self.seek((e.clientX - b.left) / b.width); };
