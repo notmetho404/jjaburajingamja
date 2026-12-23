@@ -253,6 +253,7 @@ body.mobile .d-day{margin-top:calc(8*var(--u))}
 /* ───────── ③ 미디어 (팝업) ───────── */
 #media{background:rgba(9,7,17,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 #media.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
+#media:not(.on),#media:not(.on) *{pointer-events:none !important}   /* 닫힌 미디어 팝업의 사진·버튼이 지도/상세 클릭을 가로채지 않게 */
 .x-tools{position:absolute;right:max(24px,calc(var(--sa-r) + 2.2%));top:calc(var(--sa-t) + 22px);display:flex;gap:10px;align-items:stretch;z-index:4}
 .x-close{display:inline-flex;gap:.7em;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;color:var(--lime);font:400 calc(14*var(--u))/1 var(--f-ko);border:1px solid rgba(229,254,134,.42);background:rgba(16,14,25,.5);z-index:4;transition:border-color .3s,background .3s}
 .x-close:hover{border-color:var(--lime);background:rgba(16,14,25,.85)}
