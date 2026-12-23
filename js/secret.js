@@ -9,7 +9,11 @@
   if (clean(D.title)) { $('#title').textContent = D.title; document.title = D.title; }
   if (clean(D.eyebrow)) $('#eyebrow').textContent = D.eyebrow;
   $('#intro').textContent = clean(D.intro); $('#intro').hidden = !clean(D.intro);
-  var bg = clean(D.background); if (bg) document.documentElement.style.setProperty('--bg-img', 'url("' + new URL(bg.replace(/^\/+/, ''), location.href).href + '")');
+  var bg = clean(D.background);
+  if (bg) {
+    var r = document.documentElement.style; r.setProperty('--bg-img', 'url("' + new URL(bg.replace(/^\/+/, ''), location.href).href + '")');
+    var dim = parseFloat(D.backgroundDim); r.setProperty('--bg-dim', isFinite(dim) ? Math.max(0, Math.min(1, dim)) : .45); $('.bg').classList.add('has-bg');
+  }
 
   /* ----- 필터 ----- */
   var fil = { work: '', character: '' }, view = [];

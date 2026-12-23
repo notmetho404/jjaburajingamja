@@ -197,6 +197,7 @@ content:
       - { name: eyebrow, label: 제목 위 작은 글씨, type: string }
       - { name: intro, label: 소개 문구 (선택), type: text }
       - { name: background, label: 배경 사진 (선택), type: image }
+      - { name: backgroundDim, label: "배경 어둡기 (0=원본 그대로 ~ 1=거의 검정, 기본 0.45)", type: number }
       - name: items
         label: 사진 목록 (위에서부터 순서대로 보여요)
         type: object
