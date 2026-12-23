@@ -1,6 +1,6 @@
 {
-  "background": "/assets/배경2.png",
-  "backgroundDim": 0.78,
+  "background": "/assets/phil-botha-a0TJ3hy-UD8-unsplash.jpg",
+  "backgroundDim": 0.68,
   "brand": "AFTERIMAGE",
   "title1": "Persona",
   "title2": "Archive",
@@ -8,6 +8,7 @@
   "series": "NIGHT ORBIT",
   "centerLabel": "Constellation orbit",
   "next": "NEXT",
+  "showGallery": true,
   "back": "전체 지도",
   "creditLabel": "PROMPT CREDIT"
 }
