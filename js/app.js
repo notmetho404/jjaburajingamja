@@ -56,6 +56,7 @@ els.detail.removeAttribute('hidden'); els.media.removeAttribute('hidden');
 
 /* ---------- 사이트 문구 ---------- */
 $$('[data-site]').forEach(n => { const v = SITE[n.dataset.site]; if (v != null) n.textContent = v; });
+{ const g = $('#m-gallery'); if (g) { g.hidden = SITE.showGallery === false; if (SITE.galleryLabel) $('span', g).textContent = SITE.galleryLabel; if (SITE.galleryUrl) g.href = String(SITE.galleryUrl).replace(/^\/+/, ''); } }   // 지도 오른쪽 위 갤러리 버튼
 $('.t-tag').textContent = (SITE.tagline || []).join('\n');
 $('#count').textContent = `( ${pad(N)} )`;
 document.title = `${SITE.brand || ''} · ${SITE.title1 || ''} ${SITE.title2 || ''}`.trim();

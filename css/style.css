@@ -442,3 +442,13 @@ body.mobile .x-mini{padding:0 4px}
 body.mobile .z-bar{gap:2px;padding:4px 6px}
 body.mobile .z-bar .z-txt{padding:0 9px;font-size:12px}
 body.reduce .zoom{animation:none}
+
+/* 지도 → 갤러리(secret.html) 이동 버튼 */
+.m-gallery{position:absolute;right:3%;top:calc(var(--sa-t) + 3.1% + 30*var(--u));display:inline-flex;align-items:center;gap:.6em;min-height:36px;padding:0 calc(14*var(--u));min-width:max-content;border:1px solid rgba(229,254,134,.5);background:rgba(16,14,25,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 calc(13*var(--u))/1 var(--f-ko);letter-spacing:.02em;color:var(--white);z-index:5;transition:background .25s,border-color .25s,color .25s}
+.m-gallery i{font-style:normal;color:var(--lime);font-size:.9em}
+.m-gallery b{font-weight:400;color:var(--lime)}
+.m-gallery:hover{background:var(--lime);border-color:var(--lime);color:#17142a}
+.m-gallery:hover i,.m-gallery:hover b{color:#17142a}
+.m-gallery[hidden]{display:none}
+#map.leaving .m-gallery{opacity:0;transition:opacity .28s var(--ease)}
+body.mobile .m-gallery{right:calc(var(--sa-r) + 6.4%);top:calc(var(--sa-t) + 42px);min-height:34px;font-size:12.5px;padding:0 12px}

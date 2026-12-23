@@ -1,4 +1,4 @@
-/* SECRET ROOM — 작품 캐릭터 짤 갤러리 (인물 지도와 별개) */
+/* GALLERY — 작품 캐릭터 짤 갤러리 (인물 지도와 별개) */
 (function () {
   'use strict';
   var D = window.SECRET || {}, $ = function (s) { return document.querySelector(s); };
