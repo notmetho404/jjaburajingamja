@@ -253,8 +253,10 @@ body.mobile .d-day{margin-top:calc(8*var(--u))}
 /* ───────── ③ 미디어 (팝업) ───────── */
 #media{background:rgba(9,7,17,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 #media.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
-.x-close{position:absolute;right:max(24px,calc(var(--sa-r) + 2.2%));top:calc(var(--sa-t) + 22px);display:inline-flex;gap:.7em;align-items:center;min-height:44px;padding:0 16px;color:var(--lime);font:400 calc(14*var(--u))/1 var(--f-ko);border:1px solid rgba(229,254,134,.42);background:rgba(16,14,25,.5);z-index:4;transition:border-color .3s,background .3s}
+.x-tools{position:absolute;right:max(24px,calc(var(--sa-r) + 2.2%));top:calc(var(--sa-t) + 22px);display:flex;gap:10px;align-items:stretch;z-index:4}
+.x-close{display:inline-flex;gap:.7em;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;color:var(--lime);font:400 calc(14*var(--u))/1 var(--f-ko);border:1px solid rgba(229,254,134,.42);background:rgba(16,14,25,.5);z-index:4;transition:border-color .3s,background .3s}
 .x-close:hover{border-color:var(--lime);background:rgba(16,14,25,.85)}
+.x-close span:empty{display:none}
 .x-close b{font-weight:400;font-size:1.25em;transition:transform .3s var(--ease)}
 .x-close:hover b{transform:rotate(90deg)}
 .x-body{position:absolute;left:12%;right:12%;top:max(9%,calc(var(--sa-t) + 56px));bottom:calc(var(--sa-b) + 5%);display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -281,8 +283,6 @@ body.mobile .d-day{margin-top:calc(8*var(--u))}
 .x-th .fr{position:absolute;inset:0}
 .x-th:hover{opacity:.9}
 .x-th.on{opacity:1;border-color:var(--lime)}
-.x-player-slot{flex:none;width:calc(340*var(--u));min-width:260px;max-width:100%;margin-top:calc(16*var(--u))}
-.x-player-slot:empty{display:none}
 
 /* ───────── 모바일 (7쪽) ───────── */
 body.mobile .m-top{left:calc(var(--sa-l) + 6.4%);right:calc(var(--sa-r) + 6.4%);top:calc(var(--sa-t) + 15px)}
@@ -343,14 +343,14 @@ body.mobile .d-shade{background:
 /* 낮은 화면 / 좁은 데스크톱 보정 */
 @media (max-height:560px) and (min-width:761px){.d-introwrap{margin-top:10px}.d-ko{margin-top:12px}}
 
-body.mobile .x-close{right:calc(var(--sa-r) + 14px);top:calc(var(--sa-t) + 12px);font-size:14px}
+body.mobile .x-tools{right:calc(var(--sa-r) + 14px);top:calc(var(--sa-t) + 12px)}
+body.mobile .x-close{font-size:14px}
 body.mobile .x-body{left:calc(var(--sa-l) + 5%);right:calc(var(--sa-r) + 5%);top:calc(var(--sa-t) + 72px);bottom:calc(var(--sa-b) + 18px)}
 body.mobile .x-arrow{width:40px;height:40px;top:calc(50% - 20px);font-size:26px;background:rgba(16,14,25,.7)}
 body.mobile .x-arrow.prev{left:calc(var(--sa-l) + 6px)}body.mobile .x-arrow.next{right:calc(var(--sa-r) + 6px)}
 body.mobile .x-slide{box-shadow:0 0 0 8px rgba(14,12,24,.92),0 0 0 9px rgba(250,248,242,.3)}
 body.mobile .x-capbar{margin-top:18px;font-size:12px}
 body.mobile .x-thumbs{margin-top:10px}
-body.mobile .x-player-slot{width:100%;min-width:0;margin-top:12px}
 
 /* ───────── 동작 줄이기 ───────── */
 body.reduce *,body.reduce *::before,body.reduce *::after{animation:none !important}
@@ -405,3 +405,19 @@ body.reduce .x-slide{transform:none !important}
 body.mobile .pl-volr{display:none}
 body.mobile .pl-vol{display:none}
 body.reduce .pl-lyrics{animation:none}
+
+/* 미디어 팝업: X 옆 미니 컨트롤 (재생 + 볼륨) */
+.x-mini{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 6px;border:1px solid rgba(229,254,134,.42);background:rgba(16,14,25,.5);color:var(--white);transition:border-color .3s,background .3s}
+.x-mini[hidden]{display:none}
+.x-mini:hover{border-color:var(--lime);background:rgba(16,14,25,.85)}
+.xm-play{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--white)}
+.xm-play:hover{background:rgba(250,248,242,.12)}
+.xm-play svg{width:12px;height:12px;fill:var(--white)}
+.xm-play .i-pause{display:none}
+.x-mini.playing .xm-play .i-play{display:none}
+.x-mini.playing .xm-play .i-pause{display:block;fill:var(--lime)}
+.x-mini.muted .pl-vol .v-w1,.x-mini.muted .pl-vol .v-w2{display:none}
+.x-mini.muted .pl-vol .v-x{display:block}
+.x-mini.vol-low .pl-vol .v-w2{display:none}
+body.mobile .x-mini .pl-vol,body.mobile .x-mini .pl-volr{display:none}
+body.mobile .x-mini{padding:0 4px}

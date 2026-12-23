@@ -596,7 +596,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* ==========================================================================
    미디어
    ========================================================================== */
-const X = { stage: $('#x-stage'), view: $('#x-view'), thumbs: $('#x-thumbs'), cap: $('#x-cap'), capbar: $('#x-capbar'), credit: $('#x-credit'), prev: $('#x-prev'), next: $('#x-next'), pslot: $('#x-player-slot') };
+const X = { stage: $('#x-stage'), view: $('#x-view'), thumbs: $('#x-thumbs'), cap: $('#x-cap'), capbar: $('#x-capbar'), credit: $('#x-credit'), prev: $('#x-prev'), next: $('#x-next'), tools: $('#x-tools') };
 let xItems = [];
 
 function renderMedia(i, sel = 0) {
@@ -649,9 +649,9 @@ function layoutMedia() {
   const cur = xItems[S.mediaSel]; if (cur) X.capbar.style.setProperty('--cw', cur.w + 'px');  // 사진 바로 아래에 목록이 붙도록
 }
 function mountXPlayer() {
-  const p = P[S.cur]; X.pslot.innerHTML = '';
+  const p = P[S.cur]; $$('.x-mini', X.tools).forEach(n => n.remove());
   if (!(p.track && p.track.src)) return;
-  AUD.attach(S.cur); X.pslot.appendChild(AUD.makeUI(S.cur));
+  AUD.attach(S.cur); X.tools.insertBefore(AUD.makeMini(S.cur), X.tools.firstChild);
 }
 X.prev.addEventListener('click', () => goMedia(S.mediaSel - 1));
 X.next.addEventListener('click', () => goMedia(S.mediaSel + 1));
@@ -665,9 +665,8 @@ X.stage.addEventListener('pointerup', e => {
 // 사진·목록·버튼 바깥(어두운 배경)을 누르면 닫기
 els.media.addEventListener('click', e => {
   if (dragged || S.view !== 'media') return;
-  if (!e.target.closest('.x-slide, .x-arrow, .x-th, .x-player-slot, .x-close, .x-capbar')) closeMedia();
+  if (!e.target.closest('.x-slide, .x-arrow, .x-th, .x-tools, .x-capbar')) closeMedia();
 });
-if (window.ResizeObserver) new ResizeObserver(() => { if (S.view === 'media') layoutMedia(); }).observe(X.pslot);   // 플레이어가 나타나면 사진 크기를 다시 맞춤
 X.stage.addEventListener('pointercancel', () => { swipe = null; });
 
 async function openMedia(sel = 0, instant = false) {
@@ -755,6 +754,30 @@ const AUD = {
   },
   toggle() { const a = this.a; if (!a) return; if (a.paused) { const p = a.play(); if (p && p.catch) p.catch(() => {}); } else a.pause(); },
   seek(r) { const a = this.a; if (!a || !isFinite(this.dur)) return; a.currentTime = clamp(r, 0, 1) * this.dur; },
+  makeMini(i) {   // 미디어 팝업용: 재생/일시정지 + 볼륨만 (X 버튼 옆)
+    const self = this;
+    const root = el('div', 'x-mini'); root.hidden = true;
+    root.innerHTML = `<button type="button" class="xm-play pl-btn-s" aria-label="재생">${ICON_PLAY}</button><span class="pl-volbox"><button type="button" class="pl-vol" aria-label="음소거">${ICON_VOL}</button><input class="pl-volr" type="range" min="0" max="100" step="1" value="80" aria-label="볼륨"></span>`;
+    const pb = $('.xm-play', root), vbtn = $('.pl-vol', root), vr = $('.pl-volr', root);
+    pb.addEventListener('click', () => self.toggle());
+    vbtn.addEventListener('click', () => self.toggleMute());
+    vr.addEventListener('input', () => self.setVol(vr.value / 100));
+    vr.addEventListener('keydown', e => e.stopPropagation());
+    const api = {
+      root,
+      sync() {
+        const st = self.state; if (st !== 'ready') { root.hidden = true; return; }
+        root.hidden = false; const a = self.a, playing = a && !a.paused;
+        root.classList.toggle('playing', !!playing); pb.setAttribute('aria-label', playing ? '일시정지' : '재생');
+        const vv = self.muted ? 0 : self.vol; root.classList.toggle('muted', vv === 0); root.classList.toggle('vol-low', vv > 0 && vv < .5);
+        if (document.activeElement !== vr) vr.value = Math.round(vv * 100); vr.style.setProperty('--p', Math.round(vv * 100) + '%');
+        vbtn.setAttribute('aria-label', vv === 0 ? '음소거 해제' : '음소거');
+      },
+      destroy() { root.remove(); }
+    };
+    this.uis.add(api); if (this.state === 'ready') api.sync();
+    return root;
+  },
   makeUI(i) {
     const t = P[i].track; const self = this;
     const root = el('div', 'player'); root.hidden = true;
