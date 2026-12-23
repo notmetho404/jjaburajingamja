@@ -6,9 +6,11 @@
   "title2": "Archive",
   "owner": "JJABURAJINGAMJA",
   "series": "NIGHT ORBIT",
+  "guide": "AI 생성 이미지",
   "centerLabel": "Constellation orbit",
   "next": "NEXT",
   "showGallery": true,
+  "galleryLabel": "테미스 갤러리",
   "back": "전체 지도",
   "creditLabel": "PROMPT CREDIT"
 }
