@@ -669,6 +669,85 @@ els.media.addEventListener('click', e => {
 });
 X.stage.addEventListener('pointercancel', () => { swipe = null; });
 
+/* ==========================================================================
+   사진 확대(원본) 보기 — 미디어 사진을 누르면 열림. 휠/버튼으로 확대·축소, 끌어서 이동, 더블클릭 100% 토글, 두 손가락 핀치
+   ========================================================================== */
+const ZM = {
+  on: false, s: 1, fit: 1, tx: 0, ty: 0, nw: 0, nh: 0, ptr: new Map(), pinch0: null, moved: false,
+  el: $('#zoom'), stage: $('#z-stage'), img: $('#z-img'), pct: $('#z-pct'),
+  open() {
+    const it = xItems[S.mediaSel]; if (!it || !it.spec.src) return;
+    this.on = true; this.el.hidden = false; this.ptr.clear();
+    this.img.style.visibility = 'hidden'; this.nw = this.nh = 0;
+    this.img.onload = () => { this.nw = this.img.naturalWidth; this.nh = this.img.naturalHeight; this.img.style.width = this.nw + 'px'; this.img.style.height = this.nh + 'px'; this.reset(); this.img.style.visibility = ''; };
+    this.img.src = it.spec.src; if (this.img.complete && this.img.naturalWidth) this.img.onload();
+    try { $('#z-close').focus({ preventScroll: true }); } catch (e) {}
+  },
+  close() { if (!this.on) return; this.on = false; this.el.hidden = true; this.img.removeAttribute('src'); this.ptr.clear(); },
+  vp() { const r = this.stage.getBoundingClientRect(); return { w: r.width, h: r.height, l: r.left, t: r.top }; },
+  reset() { const v = this.vp(); this.fit = Math.min(v.w * .94 / this.nw, v.h * .86 / this.nh); this.s = this.fit; this.tx = this.ty = 0; this.apply(); },
+  lim() { return { min: Math.min(this.fit, 1) * .5, max: Math.max(5, this.fit * 5) }; },
+  clampT() {
+    const v = this.vp(), w = this.nw * this.s, h = this.nh * this.s;
+    const mx = Math.max(0, (w - v.w) / 2), my = Math.max(0, (h - v.h) / 2);
+    this.tx = w <= v.w ? 0 : clamp(this.tx, -mx, mx); this.ty = h <= v.h ? 0 : clamp(this.ty, -my, my);
+  },
+  apply() {
+    this.clampT();
+    // 이미지 중심이 화면 중심 + (tx,ty)에 오도록: 좌상단 = 중심 - (크기*s)/2
+    this.img.style.transform = `translate(${this.tx - this.nw * this.s / 2}px,${this.ty - this.nh * this.s / 2}px) scale(${this.s})`;
+    this.pct.textContent = Math.round(this.s * 100) + '%';
+  },
+  zoomAt(ns, cx, cy) {   // (cx,cy): 화면 중심 기준 좌표
+    const l = this.lim(); ns = clamp(ns, l.min, l.max); const k = ns / this.s;
+    this.tx = cx - (cx - this.tx) * k; this.ty = cy - (cy - this.ty) * k; this.s = ns; this.apply();
+  },
+  rel(e) { const v = this.vp(); return { x: e.clientX - v.l - v.w / 2, y: e.clientY - v.t - v.h / 2 }; },
+  go(d) { const n = S.mediaSel + d; if (n < 0 || n >= xItems.length) return; setMedia(n); this.open(); }
+};
+(function () {
+  const st = ZM.stage;
+  st.addEventListener('wheel', e => { if (!ZM.on || !ZM.nw) return; e.preventDefault(); const p = ZM.rel(e); ZM.zoomAt(ZM.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), p.x, p.y); }, { passive: false });
+  st.addEventListener('pointerdown', e => {
+    if (!ZM.on) return; st.setPointerCapture(e.pointerId); ZM.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }); ZM.moved = false; st.classList.add('drag');
+    if (ZM.ptr.size === 2) { const [a, b] = [...ZM.ptr.values()]; ZM.pinch0 = { d: Math.hypot(a.x - b.x, a.y - b.y), s: ZM.s }; }
+  });
+  st.addEventListener('pointermove', e => {
+    const p = ZM.ptr.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 5) ZM.moved = true;
+    if (ZM.ptr.size === 2 && ZM.pinch0) {
+      const [a, b] = [...ZM.ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y), v = ZM.vp();
+      ZM.zoomAt(ZM.pinch0.s * d / ZM.pinch0.d, (a.x + b.x) / 2 - v.l - v.w / 2, (a.y + b.y) / 2 - v.t - v.h / 2);
+    } else if (ZM.ptr.size === 1) { ZM.tx += dx; ZM.ty += dy; ZM.apply(); }
+  });
+  const up = e => { ZM.ptr.delete(e.pointerId); ZM.pinch0 = null; if (!ZM.ptr.size) st.classList.remove('drag'); };
+  st.addEventListener('pointerup', e => {
+    const wasTap = !ZM.moved && ZM.ptr.size === 1; up(e);
+    if (wasTap && ZM.on) {   // 사진 밖 빈 곳을 한 번 누르면 닫기
+      const r = ZM.img.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ZM.close();
+    }
+  });
+  st.addEventListener('pointercancel', up);
+  st.addEventListener('dblclick', e => { if (!ZM.on || !ZM.nw) return; const p = ZM.rel(e); if (Math.abs(ZM.s - 1) < .02) ZM.zoomAt(ZM.fit, p.x, p.y); else ZM.zoomAt(1, p.x, p.y); });
+  const step = f => () => ZM.zoomAt(ZM.s * f, 0, 0);
+  $('#z-plus').addEventListener('click', step(1.25)); $('#z-minus').addEventListener('click', step(.8));
+  $('#z-fit').addEventListener('click', () => ZM.reset()); $('#z-orig').addEventListener('click', () => ZM.zoomAt(1, 0, 0));
+  $('#z-close').addEventListener('click', () => ZM.close());
+  document.addEventListener('keydown', e => {
+    if (!ZM.on) return; const k = e.key;
+    if (k === 'Escape') ZM.close();
+    else if (k === '+' || k === '=') ZM.zoomAt(ZM.s * 1.25, 0, 0);
+    else if (k === '-' || k === '_') ZM.zoomAt(ZM.s * .8, 0, 0);
+    else if (k === '0') ZM.reset();
+    else if (k === 'ArrowRight') ZM.go(1); else if (k === 'ArrowLeft') ZM.go(-1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener('resize', () => { if (ZM.on && ZM.nw) { const was = Math.abs(ZM.s - ZM.fit) < 1e-3; const v = ZM.vp(); ZM.fit = Math.min(v.w * .94 / ZM.nw, v.h * .86 / ZM.nh); if (was) ZM.s = ZM.fit; ZM.apply(); } });
+  X.view.addEventListener('click', e => { if (dragged || S.view !== 'media') return; if (e.target.closest('.x-slide.on')) ZM.open(); });
+})();
+
 async function openMedia(sel = 0, instant = false) {
   if (S.busy) return;
   S.detailScroll = els.scroll.scrollTop;
@@ -874,6 +953,7 @@ function navigate(r, { push = false, replace = false, fromMap } = {}) {
 function flush() { if (S.pending && !S.busy) { const r = S.pending; S.pending = null; show(r); } }
 
 async function show(r) {
+  ZM.close();
   if (S.busy) { S.pending = r; return; }
   const from = S.view;
   if (r.view === 'map') {
@@ -949,7 +1029,7 @@ window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(onRe
 window.addEventListener('orientationchange', () => setTimeout(onResize, 200));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.view !== 'map') layoutDetail(); });
 
-const NightOrbit = window.NightOrbit = { state: S, audio: AUD, personas: P, slow: 1 };   // 콘솔 점검용
+const NightOrbit = window.NightOrbit = { state: S, audio: AUD, zoom: ZM, personas: P, slow: 1 };   // 콘솔 점검용
 
 /* ---------- 시작 ---------- */
 function init() {

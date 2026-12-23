@@ -259,7 +259,7 @@ body.mobile .d-day{margin-top:calc(8*var(--u))}
 .x-close span:empty{display:none}
 .x-close b{font-weight:400;font-size:1.25em;transition:transform .3s var(--ease)}
 .x-close:hover b{transform:rotate(90deg)}
-.x-body{position:absolute;left:12%;right:12%;top:max(9%,calc(var(--sa-t) + 56px));bottom:calc(var(--sa-b) + 5%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.x-body{position:absolute;left:7%;right:7%;top:max(4%,calc(var(--sa-t) + 20px));bottom:calc(var(--sa-b) + 2.4%);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .x-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .x-view{position:absolute;inset:0}
 .x-slide{position:absolute;left:50%;bottom:0;width:var(--pw);height:var(--ph);margin-left:calc(var(--pw)/-2);background:#17142a;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(var(--dx,0));box-shadow:0 0 0 12px rgba(14,12,24,.92),0 0 0 13px rgba(250,248,242,.3),0 30px 80px rgba(0,0,0,.55);transition:opacity .4s var(--ease),transform .6s var(--ease),visibility 0s .4s}
@@ -276,7 +276,7 @@ body.mobile .d-day{margin-top:calc(8*var(--u))}
 .x-credit{color:#9d96b8;white-space:nowrap;transition:color .25s}
 .x-credit:hover{color:var(--lime)}
 .x-credit[hidden]{display:none}
-.x-thumbs{flex:none;--th:clamp(46px,calc(62*var(--u)),72px);display:flex;gap:calc(10*var(--u));margin-top:calc(14*var(--u));padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;position:relative}
+.x-thumbs{flex:none;--th:clamp(40px,calc(54*var(--u)),62px);display:flex;gap:calc(9*var(--u));margin-top:calc(8*var(--u));padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;position:relative}
 .x-thumbs[hidden]{display:none}
 .x-thumbs::-webkit-scrollbar{display:none}
 .x-th{position:relative;flex:none;width:var(--th);height:var(--th);overflow:hidden;background:#17142a;border:1px solid rgba(250,248,242,.22);opacity:.55;transition:opacity .3s,border-color .3s}
@@ -421,3 +421,23 @@ body.reduce .pl-lyrics{animation:none}
 .x-mini.vol-low .pl-vol .v-w2{display:none}
 body.mobile .x-mini .pl-vol,body.mobile .x-mini .pl-volr{display:none}
 body.mobile .x-mini{padding:0 4px}
+
+/* 사진 확대(원본) 보기 */
+.x-slide.on{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(6,5,12,.985);color:var(--white);user-select:none;-webkit-user-select:none;animation:zIn .25s var(--ease)}
+.zoom[hidden]{display:none}
+@keyframes zIn{from{opacity:0}to{opacity:1}}
+.z-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+.z-stage.drag{cursor:grabbing}
+.z-stage img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:0 0;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+.z-close{position:absolute;right:max(20px,calc(var(--sa-r) + 18px));top:calc(var(--sa-t) + 18px);width:44px;height:44px;border:1px solid rgba(229,254,134,.42);background:rgba(16,14,25,.6);color:var(--lime);font-size:26px;line-height:1;display:grid;place-items:center;z-index:2;transition:border-color .3s,background .3s}
+.z-close:hover{border-color:var(--lime);background:rgba(16,14,25,.9)}
+.z-bar{position:absolute;left:50%;bottom:calc(var(--sa-b) + 22px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid rgba(250,248,242,.2);border-radius:999px;background:rgba(16,14,25,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:2}
+.z-bar button{white-space:nowrap;flex:none;min-width:36px;height:36px;border-radius:999px;font-size:20px;line-height:1;color:var(--white);display:grid;place-items:center}
+.z-bar button:hover{background:rgba(250,248,242,.14)}
+.z-bar .z-txt{font:500 12.5px/1 var(--f-ko);padding:0 12px}
+.z-pct{min-width:3.6em;text-align:center;font:400 12.5px/1 var(--f-mono);letter-spacing:.04em;color:var(--lime)}
+.z-sep{width:1px;height:18px;background:rgba(250,248,242,.22);margin:0 4px}
+body.mobile .z-bar{gap:2px;padding:4px 6px}
+body.mobile .z-bar .z-txt{padding:0 9px;font-size:12px}
+body.reduce .zoom{animation:none}
