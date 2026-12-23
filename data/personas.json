@@ -109,7 +109,11 @@
           "src": "/assets/도혁지호_뽀뽀3컷.png",
           "credit": "https://x.com/yeon__ing/status/2135333344451895631"
         }
-      ]
+      ],
+      "track": {
+        "title": "You Don't Have to Knock",
+        "src": "/assets/You Don't Have to Knock — 서도혁x한지호.mp3"
+      }
     },
     {
       "id": "seonu",
@@ -163,7 +167,11 @@
           "src": "/assets/도혁선우_뽀뽀3컷.png",
           "credit": "https://x.com/yeon__ing/status/2135333344451895631"
         }
-      ]
+      ],
+      "track": {
+        "title": "Rain, Rain, Stay",
+        "src": "/assets/Rain, Rain, Stay — 서도혁x선우.mp3"
+      }
     }
   ]
 }
