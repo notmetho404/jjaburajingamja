@@ -362,7 +362,7 @@ function buildPols(i) {
     const b = el('button', 'pol'); b.type = 'button'; b.setAttribute('aria-label', `${it.label || ''} ${pad(k + 1)} 크게 보기`);
     const t = it.thumb || { x: .5, y: .36 };
     const { fr } = frame(it, 1.5, 1, { focus: t, at: t });
-    b.appendChild(fr); b.appendChild(el('cite', null, `${pad(k + 1)}   /   ${it.label || ''}`));
+    b.appendChild(fr); b.appendChild(el('cite', null, `${pad(k + 1)}   /   ${it.label || pad(g.length)}`));
     b.addEventListener('click', () => openMedia(k)); pols.appendChild(b);
   });
   if (show.length === 1) { pols.firstChild.style.cssText = 'left:calc(130*var(--u));bottom:0;transform:rotate(-5deg)'; }
@@ -623,7 +623,7 @@ function setMedia(n, first) {
     x.slide.classList.toggle('on', k === n); x.slide.classList.toggle('before', k < n); x.slide.classList.toggle('after', k > n);
     x.th.classList.toggle('on', k === n); x.th.setAttribute('aria-current', k === n ? 'true' : 'false');
   });
-  X.cap.textContent = `${pad(n + 1)}   /   ${xItems[n].spec.label || ''}`;
+  X.cap.textContent = `${pad(n + 1)}   /   ${xItems[n].spec.label || pad(xItems.length)}`;
   const cr = String(xItems[n].spec.credit || '').trim();           // 프롬프트 크레딧 링크 (http/https만)
   if (/^https?:\/\//i.test(cr)) { X.credit.href = cr; X.credit.textContent = `${SITE.creditLabel || 'PROMPT CREDIT'} ↗`; X.credit.hidden = false; }
   else { X.credit.hidden = true; X.credit.removeAttribute('href'); }
