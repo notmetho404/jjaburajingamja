@@ -162,7 +162,7 @@ function render() {
   $('.trackinfo', root).innerHTML = `<small class="meta">${tr(i) ? 'ORIGINAL SOUNDTRACK' : 'PHOTOBOOK'}</small><h2>${esc(songName(i))}</h2><p>${esc(p.nameEn || '')}　 /　 ${esc(p.ddayLabel || p.nameKo)}</p>${player(i)}`;
   $('#bio').textContent = `${p.nameKo} 프로필 · 사진 보기 ↗`;
   place(); hydrate(root);
-  requestAnimationFrame(aimAll); setTimeout(aimAll, 720);
+  aimAll(); requestAnimationFrame(aimAll);
 }
 const choose = j => { i = (j + N) % N; render(); };
 function view(v) { demo = false; listening = v; render(); window.scrollTo(0, 0); }
@@ -177,10 +177,18 @@ function aimImg(im, spec, bw, bh, ax, ay, z) {
   im.style.objectPosition = `${(px * 100).toFixed(2)}% ${(py * 100).toFixed(2)}%`;
   if (z && z > 1) { im.style.transformOrigin = `${ax * 100}% ${ay * 100}%`; im.style.transform = `scale(${z})`; } else im.style.transform = '';
 }
+/* 카드가 펼쳐지는 중간 크기가 아니라 "펼쳐진 뒤의 최종 크기"를 계산해서 얼굴을 맞춘다 (사진이 튀지 않도록) */
+function finalSizes(ps) {
+  const scr = ps[0].parentElement, cs = getComputedStyle(scr), on = ps.find(b => b.classList.contains('on')) || ps[0], off = ps.find(b => b !== on) || on;
+  if (cs.display !== 'flex') { const a = on.getBoundingClientRect(), b = off.getBoundingClientRect(); return { on: a, off: b }; }
+  const grow = cls => { const e = document.createElement('button'); e.className = cls; e.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;transition:none'; scr.appendChild(e); const g = parseFloat(getComputedStyle(e).flexGrow); e.remove(); return g >= 0 ? g : 1; };
+  const gOn = grow('poster on'), gOff = grow('poster'), n = ps.length, gap = parseFloat(cs.columnGap) || 0;
+  const avail = scr.clientWidth - gap * (n - 1), total = gOn + gOff * (n - 1) || 1, h = scr.clientHeight;
+  return { on: { width: avail * gOn / total, height: h }, off: { width: avail * gOff / total, height: h } };
+}
 function aimAll() {
   const ps = $$('.poster', root); if (!ps.length) return;
-  const on = ps.find(b => b.classList.contains('on')) || ps[0], off = ps.find(b => !b.classList.contains('on')) || on;
-  const onR = on.getBoundingClientRect(), offR = off.getBoundingClientRect(); if (!onR.width || !offR.width) return;
+  const f = finalSizes(ps), onR = f.on, offR = f.off; if (!onR.width || !offR.width) return;
   ps.forEach((b, j) => {
     const q = P[j], w = q.wide && q.wide.src ? q.wide : q.portrait;
     aimImg($('.narrow', b), q.portrait, offR.width, offR.height, .5, .34);

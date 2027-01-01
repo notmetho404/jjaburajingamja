@@ -137,3 +137,14 @@ dialog.zoom::backdrop{background:#000}
 .transport input[data-act=seek]{min-width:120px}
 .headlinks>*{display:inline-flex;align-items:center;min-height:28px;white-space:nowrap}
 @media(max-width:420px){.headlinks{gap:9px}.headlinks button,.headlinks a{font-size:10.5px}}
+
+/* ===== 카드 펼침/닫힘 부드럽게 (튀는 현상 제거) ===== */
+.poster{transition:flex .65s cubic-bezier(.23,.77,.25,1),box-shadow .5s}
+.no{transition:left .65s cubic-bezier(.23,.77,.25,1),top .4s}
+.poster article{display:block;visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s}
+.on article{visibility:visible;opacity:1;transition:opacity .45s .3s,visibility 0s}
+.on .cap{display:block;opacity:0;transition:opacity .2s}
+.cap{transition:opacity .45s .3s}
+.poster img{will-change:opacity}
+.poster .narrow,.poster .wide{transition:opacity .6s,filter .4s}
+.listening .on .cap{opacity:1}
