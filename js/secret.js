@@ -6,6 +6,14 @@
   var items = (Array.isArray(D.items) ? D.items : []).map(function (it) {
     return { src: clean(it && it.src).replace(/^\/+/, ''), label: clean(it && it.label), character: clean(it && it.character), work: clean(it && it.work), credit: clean(it && it.credit) };
   }).filter(function (it) { return it.src; });
+  /* 헤더: 본사이트와 같은 로고·메뉴 이름 (data/site.json) */
+  function head(S) {
+    S = S || {}; var t = function (k, d) { return clean(S[k]) || d; };
+    $('#brand-t').textContent = t('brand', 'AFTERIMAGE'); $('#n-cin').textContent = t('tabCinema', '시네마'); $('#n-ost').textContent = t('tabRecord', '음반');
+    $('#n-alb').textContent = t('tabAlbum', '사진첩') + ' ↗'; $('#n-gal').textContent = t('galleryLabel', '갤러리') + ' ↗';
+  }
+  if (location.protocol === 'file:') head(window.NIGHT_ORBIT_DATA && window.NIGHT_ORBIT_DATA.site);
+  else fetch('data/site.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(head, function () { head({}); });
   if (clean(D.title)) { $('#title').textContent = D.title; document.title = D.title; }
   if (clean(D.eyebrow)) $('#eyebrow').textContent = D.eyebrow;
   $('#intro').textContent = clean(D.intro); $('#intro').hidden = !clean(D.intro);

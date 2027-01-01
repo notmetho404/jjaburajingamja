@@ -61,6 +61,7 @@ applyVol();
 
 let i = 0, photo = 0, owner = -1, demo = false, frame = 0, demoStart = 0, pendingTime = 0;
 let listening = T('startView', 'record') !== 'cinema';
+if (location.hash === '#record') listening = true; else if (location.hash === '#cinema' || location.hash === '#album') listening = location.hash === '#album' ? listening : false;
 let skipPop = false, originView = 'main', backFn = () => modal.close();
 const times = {};
 const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
@@ -369,7 +370,9 @@ document.addEventListener('keydown', e => {
 
 render();
 /* ---------- 브라우저 뒤로가기: 사이트를 떠나지 않고 창 닫기 → 이전 화면 순서로 ---------- */
-history.replaceState({ v: listening ? 1 : 0 }, '');
+const deep = location.hash;
+history.replaceState({ v: listening ? 1 : 0 }, '', location.pathname + location.search);   // 주소의 #표시는 지움
+if (deep === '#album') collection();
 window.addEventListener('popstate', e => {
   if (skipPop) { skipPop = false; return; }
   if (ZM.el.open) ZM.el.close();
