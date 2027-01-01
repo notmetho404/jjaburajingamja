@@ -166,7 +166,7 @@ dialog.zoom::backdrop{background:#000}
 .jacket:hover .sleeve,.jacket:focus-visible .sleeve{transform:translateX(-4%);transition:transform .5s cubic-bezier(.3,.05,.2,1),opacity .5s .15s}
 .jacket:hover .carrier,.jacket:focus-visible .carrier{transform:translateX(9%);transition-duration:.5s}
 .out .jacket .sleeve,.out .jacket:hover .sleeve{transform:translateX(-62%);opacity:0;pointer-events:none;transition:transform .85s cubic-bezier(.4,.05,.2,1),opacity .55s .3s}
-.out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(-30%);transition-delay:.3s;transition-duration:.9s}
+.out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(-15%);transition-delay:.8s;transition-duration:1s}   /* 슬리브가 다 빠진 뒤에 LP가 가운데로 */
 .out .jacket .carrier .lp{transform:none}
 @media(max-width:650px){.out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(-22%)}}
 
