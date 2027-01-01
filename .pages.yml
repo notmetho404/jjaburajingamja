@@ -63,20 +63,12 @@ content:
             type: object
             fields:
               - { name: src, label: 이미지, type: image, required: true }
-              - name: faceCode
-                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 의 ① 좁은 카드에서 맞추고 복사해 붙여넣기"
-                type: string
-                description: "비워 두면 자동으로 맞춰져요. 얼굴이 잘려 보일 때만 코드를 넣으세요."
 
           - name: wide
             label: 가로 사진 (인물을 선택했을 때 넓게 펼쳐져요 — 없으면 비워 두세요)
             type: object
             fields:
               - { name: src, label: 이미지, type: image }
-              - name: faceCode
-                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 의 ② 넓은 카드에서 맞추고 복사해 붙여넣기"
-                type: string
-                description: "비워 두면 자동으로 맞춰져요. 얼굴이 잘려 보일 때만 코드를 넣으세요."
 
           - name: gallery
             label: 미디어 사진들 (프로필 사진첩·사진 뷰어에 순서대로 나와요)

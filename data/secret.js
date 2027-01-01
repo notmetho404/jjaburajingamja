@@ -3,7 +3,6 @@ window.SECRET_DATA = {
   "title": "Gallery",
   "eyebrow": "WORK CHARACTERS",
   "intro": "THEMIS",
-  "background": "/assets/marek-piwnicki-SumjjLhysZM-unsplash.jpg",
   "items": [
     {
       "src": "/assets/1.png",

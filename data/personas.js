@@ -18,12 +18,10 @@ window.NIGHT_ORBIT_DATA = {
         "accent": "#a9d7ee"
       },
       "portrait": {
-        "src": "/assets/한여울.png",
-        "faceCode": "0.428, 0.198, 0.150"
+        "src": "/assets/한여울.png"
       },
       "wide": {
-        "src": "/assets/한여울_배경.png",
-        "faceCode": "0.505, 0.367, 0.140, 1.000, 0.620, 0.300"
+        "src": "/assets/한여울_배경.png"
       },
       "gallery": [
         {
@@ -82,15 +80,10 @@ window.NIGHT_ORBIT_DATA = {
         "accent": "#ffc084"
       },
       "portrait": {
-        "src": "/assets/한지호-1.png",
-        "faceCode": "0.500, 0.300, 0.202"
+        "src": "/assets/한지호-1.png"
       },
       "wide": {
-        "src": "/assets/한지호_배경.png",
-        "faceCode": "0.482, 0.423, 0.140, 1.000, 0.620, 0.300",
-        "faceX": "center",
-        "faceY": "middle",
-        "faceSize": "large"
+        "src": "/assets/한지호_배경.png"
       },
       "gallery": [
         {
@@ -149,12 +142,10 @@ window.NIGHT_ORBIT_DATA = {
         "accent": "#dbc2ee"
       },
       "portrait": {
-        "src": "/assets/선우.png",
-        "faceCode": "0.523, 0.262, 0.188"
+        "src": "/assets/선우.png"
       },
       "wide": {
-        "src": "/assets/선우_배경.png",
-        "faceCode": "0.468, 0.425, 0.140, 1.000, 0.620, 0.300"
+        "src": "/assets/선우_배경.png"
       },
       "gallery": [
         {
@@ -208,8 +199,7 @@ window.NIGHT_ORBIT_DATA = {
         "accent": "#b0d1be"
       },
       "portrait": {
-        "src": "/assets/김건우_프로필.png",
-        "faceCode": "0.454, 0.170, 0.112"
+        "src": "/assets/김건우_프로필.png"
       },
       "wide": {
         "src": "/assets/김건우_배경.png"
@@ -218,11 +208,11 @@ window.NIGHT_ORBIT_DATA = {
   ],
   "site": {
     "brand": "AFTERIMAGE",
+    "showGallery": true,
+    "galleryLabel": "THEMIS",
+    "startView": "cinema",
     "owner": "JJABURAJINGAMJA",
     "guide": "AI 생성 이미지",
-    "showGallery": true,
-    "galleryLabel": "테미스 갤러리",
-    "creditLabel": "PROMPT CREDIT",
-    "startView": "cinema"
+    "creditLabel": "PROMPT CREDIT"
   }
 };
