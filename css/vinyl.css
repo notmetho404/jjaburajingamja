@@ -148,3 +148,8 @@ dialog.zoom::backdrop{background:#000}
 .poster img{will-change:opacity}
 .poster .narrow,.poster .wide{transition:opacity .6s,filter .4s}
 .listening .on .cap{opacity:1}
+
+/* ===== 사진은 카드와 함께 커지지 않고 고정 크기 + 페이드만 (창문처럼 드러남) ===== */
+.poster img.narrow,.poster img.wide{inset:auto;left:50%;top:50%;translate:-50% -50%;max-width:none}
+.poster .narrow{transition:opacity .35s,filter .4s}
+.poster .wide{transition:opacity .55s}

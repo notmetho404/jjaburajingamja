@@ -170,6 +170,7 @@ function view(v) { demo = false; listening = v; render(); window.scrollTo(0, 0);
 /* ---------- 포스터 사진 얼굴 맞춤 (faceCode / 얼굴 위치 선택값으로 계산) ---------- */
 function aimImg(im, spec, bw, bh, ax, ay, z) {
   if (!im || !spec || !bw || !bh) return;
+  im.style.width = bw + 'px'; im.style.height = bh + 'px';
   const iw = spec.w, ih = spec.h;
   if (!iw || !ih || !spec.eye) { im.style.objectPosition = '50% 35%'; im.style.transform = ''; return; }
   const s = Math.max(bw / iw, bh / ih), ow = iw * s - bw, oh = ih * s - bh;
