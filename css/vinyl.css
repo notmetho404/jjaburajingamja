@@ -163,9 +163,9 @@ dialog.zoom::backdrop{background:#000}
    재생하면 표지는 (작아지지 않고) 왼쪽으로 완전히 빠지고 LP만 남아 돈다 ===== */
 .jacket .sleeve{transform-origin:100% 100%;transition:transform .8s cubic-bezier(.3,.05,.2,1),opacity .5s .15s;will-change:transform}
 .jacket .carrier{transform:none;transition:transform .8s cubic-bezier(.3,.05,.2,1),box-shadow .5s}
-.jacket:hover .sleeve,.jacket:focus-visible .sleeve{transform:translateX(-4%) rotate(-4deg);transition:transform .5s cubic-bezier(.3,.05,.2,1),opacity .5s .15s}
+.jacket:hover .sleeve,.jacket:focus-visible .sleeve{transform:translateX(-4%);transition:transform .5s cubic-bezier(.3,.05,.2,1),opacity .5s .15s}
 .jacket:hover .carrier,.jacket:focus-visible .carrier{transform:translateX(9%);transition-duration:.5s}
-.out .jacket .sleeve,.out .jacket:hover .sleeve{transform:translateX(-62%) rotate(-9deg);opacity:0;pointer-events:none;transition:transform .85s cubic-bezier(.4,.05,.2,1),opacity .55s .3s}
+.out .jacket .sleeve,.out .jacket:hover .sleeve{transform:translateX(-62%);opacity:0;pointer-events:none;transition:transform .85s cubic-bezier(.4,.05,.2,1),opacity .55s .3s}
 .out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(-30%);transition-delay:.3s;transition-duration:.9s}
 .out .jacket .carrier .lp{transform:none}
 @media(max-width:650px){.out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(-22%)}}

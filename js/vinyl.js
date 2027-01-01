@@ -61,7 +61,7 @@ applyVol();
 
 let i = 0, photo = 0, owner = -1, demo = false, frame = 0, demoStart = 0, pendingTime = 0;
 let listening = T('startView', 'record') !== 'cinema';
-let originView = 'main', backFn = () => modal.close();
+let skipPop = false, originView = 'main', backFn = () => modal.close();
 const times = {};
 const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
 
@@ -165,7 +165,10 @@ function render() {
   aimAll(); requestAnimationFrame(aimAll);
 }
 const choose = j => { i = (j + N) % N; render(); };
-function view(v) { demo = false; listening = v; render(); window.scrollTo(0, 0); }
+function view(v, fromPop) {
+  demo = false; listening = v; render(); window.scrollTo(0, 0);
+  if (!fromPop && (history.state && history.state.v) !== (v ? 1 : 0)) history.pushState({ v: v ? 1 : 0 }, '');   // 뒤로가기로 이전 화면(음반/시네마)으로
+}
 
 /* ---------- 포스터 사진 얼굴 맞춤 (faceCode / 얼굴 위치 선택값으로 계산) ---------- */
 function aimImg(im, spec, bw, bh, ax, ay, z) {
@@ -206,7 +209,7 @@ function show(name, content, back, cls, tools) {
   modal.className = cls || '';
   modal.innerHTML = `<header><button type="button" data-act="back" aria-label="돌아가기">←</button><small>${name}</small><span class="hd-r">${tools || ''}<button type="button" data-act="close" aria-label="닫기">×</button></span></header>${content}`;
   backFn = back || (() => modal.close());
-  if (!modal.open) modal.showModal();
+  if (!modal.open) { modal.showModal(); history.pushState({ v: listening ? 1 : 0, m: 1 }, ''); }   // 창이 열리면 기록 한 칸 추가 → 뒤로가기는 창 닫기
   modal.scrollTop = 0; place(); hydrate(modal);
 }
 const galleryGrid = j => '<div class="grid">' + V[j].items.map((_, k) => pic(k, j)).join('') + '</div>';
@@ -238,7 +241,7 @@ function viewer(k) {
     originView === 'all' ? collection : originView === 'profile' ? detail : () => modal.close(), 'viewer', tools);
   const on = $('.thumbs .on', modal); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
-modal.addEventListener('close', () => { originView = 'main'; modal.className = ''; place(); });
+modal.addEventListener('close', () => { originView = 'main'; modal.className = ''; place(); if (history.state && history.state.m) { skipPop = true; history.back(); } });
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
 /* 사진 좌우로 밀어서 넘기기 + 사진 누르면 확대 */
@@ -365,5 +368,14 @@ document.addEventListener('keydown', e => {
 }, true);
 
 render();
+/* ---------- 브라우저 뒤로가기: 사이트를 떠나지 않고 창 닫기 → 이전 화면 순서로 ---------- */
+history.replaceState({ v: listening ? 1 : 0 }, '');
+window.addEventListener('popstate', e => {
+  if (skipPop) { skipPop = false; return; }
+  if (ZM.el.open) ZM.el.close();
+  if (modal.open) modal.close();
+  const v = !!(e.state && e.state.v);
+  if (v !== listening) view(v, true);
+});
 window.NightOrbit = { audio: sound, zoom: ZM, personas: P, state: () => ({ i, listening, photo }) };
 })();
