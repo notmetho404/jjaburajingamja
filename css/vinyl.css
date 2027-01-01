@@ -158,3 +158,12 @@ dialog.zoom::backdrop{background:#000}
 #quick,.play,.headlinks #quick{position:relative;font-size:0;line-height:0;padding:0}
 #quick::before,.play::before{content:'';position:absolute;left:50%;top:50%;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;transform:translate(-36%,-50%)}
 #quick[data-s=pause]::before,.play[data-s=pause]::before{width:10px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor;transform:translate(-50%,-50%)}
+
+/* ===== 재킷: 평소엔 LP가 안에 숨고, 마우스를 올리면 빼꼼, 재생하면 재킷은 그대로 두고 LP만 쑥 빠져나옴 ===== */
+.jacket .carrier{transform:translateX(-34%);box-shadow:none;transition:transform .7s cubic-bezier(.3,.05,.2,1),box-shadow .5s}
+.jacket:hover .carrier,.jacket:focus-visible .carrier{transform:translateX(-20%);transition-duration:.45s}
+.out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(12%);transition-delay:0s;transition-duration:.85s;box-shadow:0 9px 22px #000b}
+.out .jacket .sleeve{transform:none;opacity:1;pointer-events:auto}
+.out .jacket .carrier .lp{transform:none}
+.jacket .sleeve{transition:none}
+@media(max-width:650px){.out .jacket .carrier,.out .jacket:hover .carrier{transform:translateX(5%)}}

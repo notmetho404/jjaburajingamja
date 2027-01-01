@@ -137,7 +137,7 @@ const posterHTML = (q, j) => `<button class="poster" data-act="poster" data-j="$
 root.innerHTML = `<header><strong><span class="logo"></span>${esc(brand)}</strong><div class="headlinks"><button id="quick" type="button" hidden data-act="play"></button><button id="cin" type="button" data-act="view" data-v="cinema">${esc(T('tabCinema', '시네마'))}</button><button id="ost" type="button" data-act="view" data-v="record">${esc(T('tabRecord', '음반'))}</button><button type="button" data-act="album">${esc(T('tabAlbum', '사진첩'))} ↗</button>${galleryLink}</div></header>
 <div class="screen" style="--off:${Math.max(1, N - 1)}">${P.map(posterHTML).join('')}</div>
 <div class="rail row"><small id="vol"></small><div class="row"><button type="button" data-act="prev" aria-label="이전">←</button><small><span class="pos"></span> / ${pad(N)}</small><button type="button" data-act="next" aria-label="다음">→</button></div></div>
-<div class="deck"><button class="jacket" type="button" data-act="cover" aria-label="재킷 사진 크게 보기"></button><div class="trackinfo"></div><div class="list">${P.map((q, j) => `<button type="button" data-act="track" data-j="${j}"><small>${num(j)}</small>${esc(songName(j))}<span>${esc(q.nameKo)}</span></button>`).join('')}</div></div>
+<div class="deck"><button class="jacket" type="button" data-act="cover" aria-label="음악 재생 / 일시정지"></button><div class="trackinfo"></div><div class="list">${P.map((q, j) => `<button type="button" data-act="track" data-j="${j}"><small>${num(j)}</small>${esc(songName(j))}<span>${esc(q.nameKo)}</span></button>`).join('')}</div></div>
 <div class="credits row"><small>${esc(T('owner', ''))}${T('owner', '') && T('guide', '') ? '　 /　 ' : ''}${esc(T('guide', ''))}</small><button type="button" data-act="profile" id="bio"></button></div>`;
 document.title = `${brand} — Black Vinyl`;
 
@@ -337,7 +337,7 @@ document.addEventListener('click', e => {
   else if (a === 'view') view(b.dataset.v === 'record');
   else if (a === 'album') collection();
   else if (a === 'profile') detail();
-  else if (a === 'cover') { if (dragged) return; originView = 'main'; viewer(V[i].cover); }
+  else if (a === 'cover') { if (tr(i)) togglePlay(); else demoToggle(); }
   else if (a === 'track') choose(j);
   else if (a === 'person') { choose(j); detail(); }
   else if (a === 'zoomp') { if (j !== i) { i = j; render(); } viewer(k); }
