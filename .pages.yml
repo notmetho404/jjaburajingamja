@@ -6,31 +6,29 @@ media:
 
 content:
   - name: site
-    label: 사이트 문구 (제목·버튼·배경)
+    label: 사이트 문구 (로고·메뉴·버튼)
     type: file
     path: data/site.json
     format: json
     fields:
-      - { name: background, label: 홈페이지 배경 사진, type: image }
-      - { name: backgroundDim, label: "배경 어둡기 (0=원본 그대로 ~ 1=거의 검정, 기본 0.78)", type: number }
-      - { name: brand, label: 왼쪽 위 로고, type: string }
-      - { name: title1, label: 지도 큰 제목 1줄, type: string }
-      - { name: title2, label: 지도 큰 제목 2줄, type: string }
-      - { name: owner, label: 오른쪽 위 이름, type: string }
-      - { name: series, label: 하단 시리즈명, type: string }
-      - { name: tagline, label: 태그라인 (한 줄씩), type: string, list: true }
-      - { name: guide, label: 안내 문구, type: string }
-      - { name: centerLabel, label: 궤도 중심 문구, type: string }
-      - { name: next, label: 다음 인물 버튼, type: string }
-      - { name: showGallery, label: "지도 오른쪽 위 '작품 갤러리' 버튼 보이기", type: boolean, default: true }
-      - { name: galleryLabel, label: "갤러리 버튼 글자 (기본: 작품 갤러리)", type: string }
+      - { name: brand, label: 왼쪽 위 로고 글자, type: string }
+      - { name: tabCinema, label: "메뉴 1번 글자 (기본: 시네마)", type: string }
+      - { name: tabRecord, label: "메뉴 2번 글자 (기본: 음반)", type: string }
+      - { name: tabAlbum, label: "메뉴 3번 글자 (기본: 사진첩)", type: string }
+      - { name: showGallery, label: "메뉴에 '작품 갤러리' 링크 보이기", type: boolean, default: true }
+      - { name: galleryLabel, label: "갤러리 링크 글자 (기본: 갤러리)", type: string }
       - { name: galleryUrl, label: "갤러리 페이지 주소 (파일 이름을 바꿨을 때만 — 기본 secret.html)", type: string }
-      - { name: back, label: 전체 지도 버튼, type: string }
-      - { name: mediaTitle, label: 미디어 화면 제목, type: string }
-      - { name: mediaLabel, label: 미디어 버튼 이름, type: string }
-      - { name: singlePhotoLabel, label: 사진 한 장일 때 이름, type: string }
+      - name: startView
+        label: "처음 열었을 때 보이는 화면"
+        type: select
+        options:
+          values:
+          - { value: record, label: "음반 (LP판 화면)" }
+          - { value: cinema, label: "시네마 (인물 카드 화면)" }
+      - { name: volLabel, label: "아래 왼쪽 작은 글자 앞부분 (기본: VOL. 01)", type: string }
+      - { name: owner, label: 맨 아래 왼쪽 이름, type: string }
+      - { name: guide, label: 맨 아래 안내 문구, type: string }
       - { name: creditLabel, label: 크레딧 링크 글자 (기본 PROMPT CREDIT), type: string }
-      - { name: close, label: 닫기 버튼, type: string }
 
   - name: personas
     label: 인물 (순서대로 01, 02 …)
@@ -53,21 +51,20 @@ content:
           - { name: ddayLabel, label: "디데이 이름 (선택, 예: 처음 만난 날)", type: string }
           - { name: ddayDate, label: "디데이 기준 날짜 (선택 — 지난 날이면 D+, 앞날이면 D-)", type: date }
           - { name: intro, label: 소개글 (줄바꿈 가능), type: text }
-          - { name: tags, label: 태그, type: string, list: true }
-          - { name: orbLabel, label: 지도 원호 문구 (영문), type: string }
           - name: theme
             label: 테마
             type: object
             fields:
-              - { name: glow, label: "지도 광원 색 (예: #d2308f)", type: string }
+              - { name: glow, label: "대표 색 (예: #B4C6D4)", type: string }
+              - { name: accent, label: "강조 색 — 버튼·글자에 쓰여요 (예: #a9d7ee, 비우면 대표 색을 밝게 바꿔 써요)", type: string }
 
           - name: portrait
-            label: 세로 원화 (지도의 동그란 사진 + 모바일 상세) — 필수
+            label: 세로 대표 사진 (시네마 좁은 카드·프로필) — 필수
             type: object
             fields:
               - { name: src, label: 이미지, type: image, required: true }
               - name: faceCode
-                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 의 ① 지도 동그라미에서 맞추고 복사해 붙여넣기"
+                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 의 ① 좁은 카드에서 맞추고 복사해 붙여넣기"
                 type: string
                 description: "이 칸에 코드를 넣으면 아래 '어디쯤/크기' 선택은 무시되고 더 정확하게 맞춰집니다."
               - name: faceX
@@ -98,28 +95,14 @@ content:
                   - { value: medium, label: "보통 (상반신 사진)" }
                   - { value: large, label: "크게 (얼굴 위주 사진)" }
                   - { value: huge, label: "아주 크게 (얼굴이 화면을 꽉 채움)" }
-              - name: orbZoom
-                label: "지도 동그라미 안에서 얼굴 크기 (마음에 안 들 때만)"
-                type: select
-                options:
-                  values:
-                  - { value: smaller, label: "조금 작게" }
-                  - { value: normal, label: "보통" }
-                  - { value: larger, label: "조금 더 크게" }
-                  - { value: much, label: "많이 크게" }
-              - { name: crop, label: 합본 오려 쓰기 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number }, { name: w, type: number }, { name: h, type: number } ] }
-              - { name: eye, label: 눈 좌표 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number }, { name: gap, type: number } ] }
-              - { name: orb, label: 원 안 배치 (고급), type: object, hidden: true, fields: [ { name: zoom, type: number }, { name: at, type: object, fields: [ { name: x, type: number }, { name: y, type: number } ] } ] }
-              - { name: mobileAt, label: 모바일 배치 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number } ] }
-              - { name: maxUpscale, label: 확대 한도 (고급), type: number, hidden: true }
 
           - name: wide
-            label: 가로 화보 (없으면 비워 두세요)
+            label: 가로 사진 (인물을 선택했을 때 넓게 펼쳐져요 — 없으면 비워 두세요)
             type: object
             fields:
               - { name: src, label: 이미지, type: image }
               - name: faceCode
-                label: "배경 위치 코드 (선택) — 사이트주소/frame-helper.html 의 ② 상세 화면 배경에서 맞추고 복사해 붙여넣기"
+                label: "얼굴 위치 코드 (선택) — 사이트주소/frame-helper.html 의 ② 넓은 카드에서 맞추고 복사해 붙여넣기"
                 type: string
                 description: "이 칸에 코드를 넣으면 아래 '어디쯤/크기' 선택은 무시되고 더 정확하게 맞춰집니다."
               - name: faceX
@@ -150,34 +133,17 @@ content:
                   - { value: medium, label: "보통 (상반신 사진)" }
                   - { value: large, label: "크게 (얼굴 위주 사진)" }
                   - { value: huge, label: "아주 크게 (얼굴이 화면을 꽉 채움)" }
-              - { name: eye, label: 눈 좌표 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number }, { name: gap, type: number } ] }
-              - { name: at, label: 배치 (고급), type: object, hidden: true, fields: [ { name: x, type: number }, { name: y, type: number } ] }
-              - { name: zoom, label: 확대 (고급), type: number, hidden: true }
 
           - name: gallery
-            label: 미디어 사진들
+            label: 미디어 사진들 (프로필 사진첩·사진 뷰어에 순서대로 나와요)
             type: object
             list: true
             fields:
               - { name: src, label: 이미지, type: image }
-              - { name: label, label: 작은 이름표 (영문), type: string }
+              - { name: label, label: "사진 이름표 (선택 — 뷰어 아래에 작게)", type: string }
               - { name: credit, label: "프롬프트 크레딧 링크 (선택, https://… — 있으면 사진 오른쪽 아래에 PROMPT CREDIT ↗ 표시)", type: string }
-              - name: crop
-                label: 합본에서 오려 쓸 때만 (고급)
-                type: object
-                hidden: true
-                fields:
-                  - { name: x, label: x, type: number }
-                  - { name: y, label: y, type: number }
-                  - { name: w, label: 너비, type: number }
-                  - { name: h, label: 높이, type: number }
-              - name: thumb
-                label: 작은 사진에서 보일 중심 (고급)
-                type: object
-                hidden: true
-                fields:
-                  - { name: x, label: 가로, type: number }
-                  - { name: y, label: 세로, type: number }
+
+          - { name: cover, label: "음반 재킷 사진 (선택 — 비우면 미디어 2번째 사진이 쓰여요)", type: image }
 
           - name: track
             label: 테마곡 (없으면 비워 두세요)

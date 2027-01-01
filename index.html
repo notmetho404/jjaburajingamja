@@ -3,143 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#100E19">
-<title>AFTERIMAGE · Atlas of selves</title>
-<!-- 한글 서체: 온라인일 때만 불러오고, 오프라인이면 시스템 명조/고딕으로 대체됩니다. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<meta name="theme-color" content="#101010">
+<title>AFTERIMAGE — Black Vinyl</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/vinyl.css">
 </head>
-<body class="is-map">
+<body>
+<main id="root"></main>
+<dialog id="modal"></dialog>
 
-<!-- 배경: 별 사진 + 빛 번짐 + 궤도 -->
-<div id="bg" aria-hidden="true">
-  <div class="bg-stars"></div>
-  <div class="bg-glow g-blue"></div>
-  <div class="bg-glow g-purple"></div>
-  <div class="bg-glow g-pink"></div>
-</div>
-<svg id="orbits" aria-hidden="true" focusable="false">
-  <g id="orbit-main"></g>
-  <g id="orbit-pair" class="pair"></g>
-</svg>
-
-<main id="app">
-
-  <!-- ① 지도 (1–2쪽) -->
-  <section id="map" class="view" aria-label="인물 지도">
-    <header class="m-top">
-      <span class="brand" data-site="brand"></span>
-      <span class="owner"><span data-site="owner"></span><span class="owner-count" id="count"></span></span>
-    </header>
-
-    <a class="m-gallery" id="m-gallery" href="secret.html"><i aria-hidden="true">✦</i><span>작품 갤러리</span><b aria-hidden="true">↗</b></a>
-
-    <div class="m-title">
-      <h1 class="t-atlas" data-site="title1"></h1>
-      <div class="t-of" data-site="title2"></div>
-      <svg class="t-star sparkle" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#sp"/></svg>
-      <p class="t-tag"></p>
-      <p class="t-guide" data-site="guide"></p>
-    </div>
-
-    <div id="stars" aria-hidden="true"></div>
-    <div id="orbs"></div>
-
-    <div class="m-cap" aria-live="polite">
-      <div class="cap-row"><span class="cap-num"></span><span class="cap-label" data-site="centerLabel"></span></div>
-      <div class="cap-work"><span class="cw-name"></span><span class="cw-slash">/</span><span class="cw-work"></span></div>
-    </div>
-    <footer class="m-foot">
-      <span class="foot-series"><span class="fs-num"></span><i>/</i><span data-site="series"></span></span>
-      <nav class="dots" id="dots-map" aria-label="인물 미리보기"></nav>
-      <button class="next" id="next-map" type="button"><span data-site="next"></span><b aria-hidden="true">→</b></button>
-    </footer>
-  </section>
-
-  <!-- ② 인물 상세 (3–4쪽, 모바일 7쪽 가운데) -->
-  <section id="detail" class="view" aria-label="인물 상세">
-    <div class="d-reveal" id="d-reveal">
-      <div class="d-fill" id="d-fill"></div>
-      <div class="d-frame" id="d-frame"><div class="d-img" id="d-img"><img alt="" draggable="false"></div></div>
-      <div class="d-shade" id="d-shade"></div>
-    </div>
-    <svg class="d-star sparkle" id="d-star" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#sp"/></svg>
-    <svg class="d-orbit" id="d-orbit" aria-hidden="true" focusable="false"><g id="orbit-pair-front" class="pair"></g></svg>
-
-    <div class="d-scroll" id="d-scroll">
-      <div class="d-hero-space" id="d-hero-space"></div>
-      <div class="d-content">
-        <div class="d-name" id="d-name" aria-label=""><span class="n1"></span><span class="n2"></span></div>
-        <div class="d-ko">
-          <span class="ko-name"></span>
-          <span class="ko-meta"><span class="ko-wv"></span><i>·</i><span class="ko-role"></span></span>
-        </div>
-        <h2 class="d-work"></h2>
-        <div class="d-day" hidden><i aria-hidden="true">✦</i><b class="dd-n"></b><span class="dd-l"></span></div>
-        <div class="d-introwrap">
-          <p class="d-intro" id="d-intro"></p>
-          <button class="more" id="d-more" type="button" hidden>더 읽기</button>
-        </div>
-        <div class="d-tags"></div>
-        <div class="d-player-slot" id="d-player-slot"></div>
-        <div class="d-media" id="d-media"></div>
-      </div>
-    </div>
-
-    <div class="d-top">
-      <button class="back" id="d-back" type="button"><b aria-hidden="true">←</b><span data-site="back"></span></button>
-      <span class="d-count" id="d-count"></span>
-    </div>
-    <footer class="d-foot">
-      <span class="foot-series"><span class="fs-num"></span><i>/</i><span data-site="series"></span></span>
-      <nav class="dots" id="dots-detail" aria-label="인물 전환"></nav>
-      <button class="next" id="next-detail" type="button"><span data-site="next"></span><b aria-hidden="true">→</b></button>
-    </footer>
-  </section>
-
-  <!-- ③ 미디어 (5–6쪽) -->
-  <section id="media" class="view" role="dialog" aria-modal="true" aria-label="미디어">
-    <div class="x-tools" id="x-tools"><button class="x-close" id="x-close" type="button" aria-label="닫기"><span data-site="close"></span><b aria-hidden="true">×</b></button></div>
-    <button class="x-arrow prev" id="x-prev" type="button" aria-label="이전 사진">‹</button>
-    <button class="x-arrow next" id="x-next" type="button" aria-label="다음 사진">›</button>
-    <div class="x-body">
-      <div class="x-stage" id="x-stage">
-        <div class="x-view" id="x-view"></div>
-      </div>
-      <div class="x-capbar" id="x-capbar">
-        <span class="x-cap" id="x-cap" aria-live="polite"></span>
-        <a class="x-credit" id="x-credit" target="_blank" rel="noopener noreferrer" hidden></a>
-      </div>
-      <div class="x-thumbs" id="x-thumbs" role="list"></div>
-    </div>
-  </section>
-  <!-- 사진 확대 보기 (원본) -->
-  <div id="zoom" class="zoom" hidden role="dialog" aria-modal="true" aria-label="사진 확대 보기">
-    <div class="z-stage" id="z-stage"><img id="z-img" alt="" draggable="false"></div>
-    <button class="z-close" id="z-close" type="button" aria-label="확대 닫기">×</button>
-    <div class="z-bar" id="z-bar">
-      <button type="button" id="z-minus" aria-label="축소">−</button>
-      <span class="z-pct" id="z-pct">100%</span>
-      <button type="button" id="z-plus" aria-label="확대">+</button>
-      <i class="z-sep"></i>
-      <button type="button" id="z-fit" class="z-txt">화면 맞춤</button>
-      <button type="button" id="z-orig" class="z-txt">원본 크기</button>
-    </div>
+<!-- 사진 확대 보기 (원본) -->
+<dialog id="zoom" class="zoom" aria-label="사진 확대 보기">
+  <div class="z-stage" id="z-stage"><img id="z-img" alt="" draggable="false"></div>
+  <button class="z-close" id="z-close" type="button" aria-label="확대 닫기">×</button>
+  <div class="z-bar" id="z-bar">
+    <button type="button" id="z-minus" aria-label="축소">−</button>
+    <span class="z-pct" id="z-pct">100%</span>
+    <button type="button" id="z-plus" aria-label="확대">+</button>
+    <i class="z-sep"></i>
+    <button type="button" id="z-fit" class="z-txt">화면 맞춤</button>
+    <button type="button" id="z-orig" class="z-txt">원본 크기</button>
   </div>
-</main>
+</dialog>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="sp" d="M0-1Q.13-.13 1 0Q.13.13 0 1Q-.13.13-1 0Q-.13-.13 0-1Z"/>
-  </defs>
-</svg>
-
-<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#FAF8F2">JavaScript가 필요합니다.</p></noscript>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#f6f2e9">JavaScript가 필요합니다.</p></noscript>
 <script>
 /* 데이터 읽기: 서버(GitHub/Cloudflare 등)에서는 data/personas.json + data/site.json, 더블클릭(file://)에서는 data/personas.js 를 읽습니다.
-   이미지의 가로·세로 크기는 파일에서 자동으로 알아냅니다. */
+   대표 사진·가로 사진의 가로·세로 크기는 파일에서 자동으로 알아냅니다(얼굴 위치 맞춤용). */
 (function () {
   function add(src) { var s = document.createElement('script'); s.src = src; return s; }
   function sized(spec) {
@@ -147,7 +37,7 @@
     return new Promise(function (ok) {
       var im = new Image();
       im.onload = function () { spec.w = im.naturalWidth; spec.h = im.naturalHeight; ok(); };
-      im.onerror = ok; im.src = spec.src;
+      im.onerror = ok; im.src = encodeURI(spec.src).replace(/#/g, '%23').replace(/\?/g, '%3F');
     });
   }
   /* CMS가 비워 둔 칸("" 또는 {})은 "없음"으로 취급합니다 */
@@ -162,20 +52,19 @@
     }
     return o;
   }
-  /* 편집기에서 "말"로 고른 얼굴 위치·크기를 눈 좌표로 바꿉니다. 고르지 않았으면 기존 숫자(eye 등)를 그대로 씁니다. */
+  /* 편집기에서 "말"로 고른 얼굴 위치·크기를 눈 좌표로 바꿉니다. 코드를 붙여넣었으면 코드가 우선. */
   var FX = { farleft: .2, left: .36, center: .5, right: .64, farright: .8 }, FY = { top: .09, upper: .22, third: .36, middle: .5 },
-      FS = { small: .06, medium: .12, large: .2, huge: .28 }, OZ = { smaller: .8, normal: 1, larger: 1.25, much: 1.6 };
+      FS = { small: .06, medium: .12, large: .2, huge: .28 };
   function framed(s) {
-    if (!s || !s.src || !(s.faceCode || s.faceX || s.faceY || s.faceSize || s.orbZoom)) return;
-    var w = s.crop ? s.crop.w : s.w, h = s.crop ? s.crop.h : s.h; if (!w || !h) return;
+    if (!s || !s.src || !(s.faceCode || s.faceX || s.faceY || s.faceSize)) return;
+    var w = s.w, h = s.h; if (!w || !h) return;
     var c = typeof s.faceCode === 'string' ? s.faceCode.split(/[\s,]+/).filter(Boolean).map(Number) : [];
     var in01 = function (n) { return n > 0 && n < 1; }, six = null;
     if ((c.length === 3 || c.length === 6) && c.slice(0, 3).every(in01)) {
-      s.eye = { x: c[0], y: c[1], gap: c[2] };                       // 도우미 페이지에서 복사한 코드가 우선
-      if (c.length === 6 && c[3] >= 1 && c[3] <= 4 && in01(c[4]) && in01(c[5])) six = { zoom: c[3], at: { x: c[4], y: c[5] } };   // 가로 화보(상세 배경)용
+      s.eye = { x: c[0], y: c[1], gap: c[2] };
+      if (c.length === 6 && c[3] >= 1 && c[3] <= 4 && in01(c[4]) && in01(c[5])) six = { zoom: c[3], at: { x: c[4], y: c[5] } };
     } else s.eye = { x: FX[s.faceX] || .5, y: FY[s.faceY] || .3, gap: Math.min(.6, (FS[s.faceSize] || FS.medium) * Math.sqrt(w * h) / w) };
-    s.orbScale = OZ[s.orbZoom] || 1;
-    delete s.orb; delete s.mobileAt; delete s.panelAt; delete s.at; delete s.zoom;
+    delete s.zoom; delete s.at;
     if (six) { s.zoom = six.zoom; s.at = six.at; }
   }
   function boot(d) {
@@ -184,28 +73,19 @@
     d.personas.forEach(function (p) {
       if (p.wide && !p.wide.src) delete p.wide;
       if (p.track && !p.track.src) delete p.track;
+      if (typeof p.cover === 'string') p.cover = p.cover.replace(/^\/+/, '');
       if (p.gallery) p.gallery = p.gallery.filter(function (g) { return g && g.src; });
       /* CMS가 "/assets/..."로 적어도 상대경로로 바꿔 file:// 에서도 동작하게 함 */
       [p.portrait, p.wide, p.track].concat(p.gallery || []).forEach(function (o) {
         if (o && typeof o.src === 'string') o.src = o.src.replace(/^\/+/, '');
       });
     });
-    var P = (d.personas || []).filter(Boolean), jobs = [];
-    P.forEach(function (p) {
-      jobs.push(sized(p.portrait)); jobs.push(sized(p.wide));
-      (p.gallery || []).forEach(function (g) { jobs.push(sized(g)); });
-    });
-    /* 홈페이지 배경 사진·어둡기 */
-    var st = d.site || {}, root = document.documentElement.style;
-    if (typeof st.background === 'string' && st.background) {
-      var bg = new URL(st.background.replace(/^\/+/, ''), document.baseURI).href;
-      root.setProperty('--bg-img', 'url("' + bg + '")');
-    }
-    if (typeof st.backgroundDim === 'number' && st.backgroundDim >= 0 && st.backgroundDim <= 1) root.setProperty('--bg-dim', st.backgroundDim);
+    var P = d.personas, jobs = [];
+    P.forEach(function (p) { jobs.push(sized(p.portrait)); jobs.push(sized(p.wide)); });
     Promise.all(jobs).then(function () {
       P.forEach(function (p) { framed(p.portrait); framed(p.wide); });
       window.SITE = d.site || {}; window.PERSONAS = P;
-      document.body.appendChild(add('js/app.js'));
+      document.body.appendChild(add('js/vinyl.js'));
     });
   }
   function fallback() {

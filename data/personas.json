@@ -13,7 +13,8 @@
       "intro": "♂ · 27세 · 178cm · Tide(타이드) · 6년 차\n팔랑크스 · 센티넬 · 티탄 · 오케아노스\n",
       "orbLabel": "Han Yeoul / Oceanus",
       "theme": {
-        "glow": "#B4C6D4"
+        "glow": "#B4C6D4",
+        "accent": "#a9d7ee"
       },
       "portrait": {
         "src": "/assets/한여울.png",
@@ -76,7 +77,8 @@
       "intro": "우이동에서 테미스까지 25년\n♂ · 30세 · 176cm · 2년 차\n뮤즈 · A급 가이드 · 올림포스 · 헤르메스",
       "orbLabel": "HAN JIHO / HERMES",
       "theme": {
-        "glow": "#F37021"
+        "glow": "#F37021",
+        "accent": "#ffc084"
       },
       "portrait": {
         "src": "/assets/한지호-1.png",
@@ -142,7 +144,8 @@
       "intro": "반 년 째 상전 노릇\n♂ · 3세 · 28세 · 174cm\n고양이 수인 · 봄베이",
       "orbLabel": "SEON U / CAT",
       "theme": {
-        "glow": "#8A9099"
+        "glow": "#8A9099",
+        "accent": "#dbc2ee"
       },
       "portrait": {
         "src": "/assets/선우.png",
@@ -200,7 +203,8 @@
       "intro": "♂ · 34세 · 197cm · Geon(건) · 7년 차\n올림피안 · 센티넬 · 티탄 · 아틀라스",
       "orbLabel": "Kim Geonu / Atlas",
       "theme": {
-        "glow": "#4A4A4F"
+        "glow": "#4A4A4F",
+        "accent": "#b0d1be"
       },
       "portrait": {
         "src": "/assets/김건우_프로필.png",

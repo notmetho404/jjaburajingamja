@@ -2,8 +2,8 @@
 window.SECRET_DATA = {
   "title": "Gallery",
   "eyebrow": "WORK CHARACTERS",
-  "intro": "작품 캐릭터 짤 모음",
-  "background": "/assets/lucas-marcomini-cVBz9q1T_9M-unsplash.jpg",
+  "intro": "THEMIS",
+  "background": "/assets/marek-piwnicki-SumjjLhysZM-unsplash.jpg",
   "items": [
     {
       "src": "/assets/1.png",
@@ -76,6 +76,46 @@ window.SECRET_DATA = {
       "src": "/assets/잭슨.png",
       "character": "잭슨",
       "credit": "https://organized-spoonbill-60e.notion.site/Fairyland-4354ca7bb82e8054970afb5050de8a3a"
+    },
+    {
+      "src": "/assets/1-1.png",
+      "character": "서도혁",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/2-1.png",
+      "character": "데이비드",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/3-1.png",
+      "character": "반우진",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/4-1.png",
+      "character": "카즈마",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/5-1.png",
+      "character": "잭슨",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/6-1.png",
+      "character": "필리포",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/7-1.png",
+      "character": "라키안",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
+    },
+    {
+      "src": "/assets/8-1.png",
+      "character": "라키안",
+      "credit": "https://x.com/__NO__AH_/status/2137110558965215730"
     }
   ]
 };

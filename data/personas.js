@@ -14,7 +14,8 @@ window.NIGHT_ORBIT_DATA = {
       "intro": "♂ · 27세 · 178cm · Tide(타이드) · 6년 차\n팔랑크스 · 센티넬 · 티탄 · 오케아노스\n",
       "orbLabel": "Han Yeoul / Oceanus",
       "theme": {
-        "glow": "#B4C6D4"
+        "glow": "#B4C6D4",
+        "accent": "#a9d7ee"
       },
       "portrait": {
         "src": "/assets/한여울.png",
@@ -52,6 +53,10 @@ window.NIGHT_ORBIT_DATA = {
         {
           "src": "/assets/도혁여울_뽀뽀3컷.png",
           "credit": "https://x.com/yeon__ing/status/2135333344451895631"
+        },
+        {
+          "src": "/assets/도혁여울_체포.png",
+          "credit": "https://x.com/vast_bada/status/2136998247394906580"
         }
       ],
       "track": {
@@ -73,7 +78,8 @@ window.NIGHT_ORBIT_DATA = {
       "intro": "우이동에서 테미스까지 25년\n♂ · 30세 · 176cm · 2년 차\n뮤즈 · A급 가이드 · 올림포스 · 헤르메스",
       "orbLabel": "HAN JIHO / HERMES",
       "theme": {
-        "glow": "#F37021"
+        "glow": "#F37021",
+        "accent": "#ffc084"
       },
       "portrait": {
         "src": "/assets/한지호-1.png",
@@ -114,6 +120,10 @@ window.NIGHT_ORBIT_DATA = {
         {
           "src": "/assets/도혁지호_뽀뽀3컷.png",
           "credit": "https://x.com/yeon__ing/status/2135333344451895631"
+        },
+        {
+          "src": "/assets/도혁지호_체포.png",
+          "credit": "https://x.com/vast_bada/status/2136998247394906580"
         }
       ],
       "track": {
@@ -135,7 +145,8 @@ window.NIGHT_ORBIT_DATA = {
       "intro": "반 년 째 상전 노릇\n♂ · 3세 · 28세 · 174cm\n고양이 수인 · 봄베이",
       "orbLabel": "SEON U / CAT",
       "theme": {
-        "glow": "#8A9099"
+        "glow": "#8A9099",
+        "accent": "#dbc2ee"
       },
       "portrait": {
         "src": "/assets/선우.png",
@@ -180,19 +191,38 @@ window.NIGHT_ORBIT_DATA = {
         "src": "/assets/Rain, Rain, Stay — 서도혁x선우.mp3",
         "lyrics": "Rain, rain, stay a while\n(비야, 조금만 더 머물러)\nNothing waiting on the other side\n(저 바깥엔 우릴 기다리는 것도 없으니)\nMm, come a little closer\n(음, 조금만 더 가까이 와)\n\n— 도혁\nCoffee cold, the room half-lit\n(식어버린 커피, 희미한 방 안의 불빛)\nNever been much good at this\n(이런 건 원래 잘 못하는데)\nFunny how my empty bed\n(참 이상하지, 텅 비었던 내 침대가)\nFeels too big without you in it\n(네가 없으면 너무 넓게 느껴져)\n\nLet the telephone ring\n(전화 따위 울리게 둬)\nLet the whole world wait\n(온 세상이 기다리게 둬)\nYou've got nowhere else to be\n(넌 다른 데 갈 곳 없잖아)\nAnd I've got time today\n(그리고 오늘은 나도 시간이 있으니까)\n\n— 선우\nFive more minutes, maybe ten\n(5분만 더, 아니면 10분쯤)\nSay my name like that again\n(그 목소리로 내 이름을 다시 불러줘)\nそんな声で呼ばれたら\n(그런 목소리로 부르면)\nまだ眠っていたいな\n(아직 조금 더 자고 싶은걸)\n\n— 도혁선우\nRain, rain, stay a while\n(비야, 조금만 더 머물러)\nKeep the morning from our eyes\n(아침이 우리 눈에 닿지 않도록)\nRain, rain, on the roof\n(지붕 위로 떨어지는 빗방울)\nNothing warmer here than you\n(여기 너보다 따뜻한 건 없어)\n\nOne more hour, one more kiss\n(한 시간만 더, 입맞춤 한 번만 더)\nWho knew home could sound like this?\n(집이라는 게 이런 소리일 줄 누가 알았겠어?)\nRain, rain, stay with me\n(비야, 내 곁에 머물러)\nWe've got nowhere else to be\n(우린 어디에도 갈 필요 없으니까)\n\n— 선우\nFeed me first, then hold me tight\n(밥부터 먹여주고, 그다음엔 꼭 안아줘)\nLet me take your side tonight\n(오늘 밤은 네 자리 좀 차지할게)\nYou can sigh and roll your eyes\n(한숨을 쉬어도, 어이없어해도 좋아)\nStill, you never tell me twice\n(그래도 넌 두 번 말하게 하지 않잖아)\n\n君の匂い、君のシャツ\n(네 체향, 네 셔츠)\nあと少し、このままで\n(조금만 더, 이대로)\n甘えたっていいでしょう？\n(어리광 좀 부려도 괜찮잖아?)\nねえ、君だけなんだから\n(있잖아, 너한테만 이러는 거니까)\n\n— 도혁\nLeave your little hand in mine\n(네 작은 손을 내 손에 맡겨 둬)\nNever mind the passing time\n(흘러가는 시간은 신경 쓰지 마)\nAll the things I couldn't keep\n(내가 지켜내지 못했던 모든 것들)\nFade a little when you sleep\n(네가 잠들면 조금씩 희미해져)\n\n— 도혁선우\nRain, rain, stay a while\n(비야, 조금만 더 머물러)\nKeep the morning from our eyes\n(아침이 우리 눈에 닿지 않도록)\nRain, rain, on the roof\n(지붕 위로 떨어지는 빗방울)\nNothing warmer here than you\n(여기 너보다 따뜻한 건 없어)\n\nOne more hour, one more kiss\n(한 시간만 더, 입맞춤 한 번만 더)\nWho knew home could sound like this?\n(집이라는 게 이런 소리일 줄 누가 알았겠어?)\nRain, rain, stay with me\n(비야, 내 곁에 머물러)\nWe've got nowhere else to be\n(우린 어디에도 갈 필요 없으니까)\n\n— 선우\n名前を呼んで\n(내 이름을 불러줘)\n何度でも呼んで\n(몇 번이고 불러줘)\n君の声で\n(네 목소리로)\n帰る場所を教えて\n(내가 돌아갈 곳을 알려줘)\n\n— 도혁\nもう眠っていいよ\n(이제 잠들어도 돼)\n夜が明けるまで\n(밤이 밝아올 때까지)\nどこにも行かない\n(어디에도 가지 않아)\nここにいるから\n(여기 있을 테니까)\n\n— 도혁선우\nNo more lonely little nights\n(더는 외로운 밤도 없이)\nNo more keeping on the lights\n(불을 켜둔 채 지새우는 일도 없이)\nLet the rain fall where it may\n(비는 어디든 내리게 둬)\nLove, you don't have to go away\n(사랑아, 넌 떠나지 않아도 돼)\n\nRain, rain, stay a while\n(비야, 조금만 더 머물러)\nI could get used to this life\n(이런 삶이라면 익숙해져도 좋겠어)\nRain, rain, on the roof\n(지붕 위로 떨어지는 빗방울)\nEvery little drop says you\n(빗방울 하나하나가 너를 속삭여)\n\nOne more hour, one more kiss\n(한 시간만 더, 입맞춤 한 번만 더)\nWho knew love could feel like this?\n(사랑이 이런 느낌일 줄 누가 알았겠어?)\nRain, rain, endlessly\n(비야, 끝없이 내려줘)\nYou're my favorite place to be\n(네 곁은 내가 가장 좋아하는 곳이니까)\n\nおやすみ、もう少し\n(잘 자, 조금만 더)\nこのまま、そばにいて\n(이대로 곁에 있어 줘)\n\nRain, rain, soft and slow\n(비야, 부드럽고 느리게)\nClose your eyes, my love\n(눈을 감아, 내 사랑)\nYou're home.\n(여기가 네 집이야.)"
       }
+    },
+    {
+      "id": "geon-u",
+      "nameKo": "김건우",
+      "nameEn": "Kim Geonu",
+      "worldview": "THEMIS",
+      "role": "SENTINEL",
+      "work": "충격실화：가이드 급구",
+      "workUrl": "https://share.crack.wrtn.ai/4o6j022",
+      "ddayDate": "2027-01-01",
+      "intro": "♂ · 34세 · 197cm · Geon(건) · 7년 차\n올림피안 · 센티넬 · 티탄 · 아틀라스",
+      "orbLabel": "Kim Geonu / Atlas",
+      "theme": {
+        "glow": "#4A4A4F",
+        "accent": "#b0d1be"
+      },
+      "portrait": {
+        "src": "/assets/김건우_프로필.png",
+        "faceCode": "0.454, 0.170, 0.112"
+      },
+      "wide": {
+        "src": "/assets/김건우_배경.png"
+      }
     }
   ],
   "site": {
-    "background": "/assets/배경2.png",
-    "backgroundDim": 0.78,
     "brand": "AFTERIMAGE",
-    "title1": "Persona",
-    "title2": "Archive",
     "owner": "JJABURAJINGAMJA",
-    "series": "NIGHT ORBIT",
-    "centerLabel": "Constellation orbit",
-    "next": "NEXT",
-    "back": "전체 지도",
-    "creditLabel": "PROMPT CREDIT"
+    "guide": "AI 생성 이미지",
+    "showGallery": true,
+    "galleryLabel": "테미스 갤러리",
+    "creditLabel": "PROMPT CREDIT",
+    "startView": "record"
   }
 };
