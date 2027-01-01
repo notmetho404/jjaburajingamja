@@ -223,6 +223,6 @@ window.NIGHT_ORBIT_DATA = {
     "showGallery": true,
     "galleryLabel": "테미스 갤러리",
     "creditLabel": "PROMPT CREDIT",
-    "startView": "record"
+    "startView": "cinema"
   }
 };
