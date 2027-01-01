@@ -1,9 +1,9 @@
 {
   "brand": "AFTERIMAGE",
+  "showGallery": true,
+  "galleryLabel": "THEMIS",
+  "startView": "cinema",
   "owner": "JJABURAJINGAMJA",
   "guide": "AI 생성 이미지",
-  "showGallery": true,
-  "galleryLabel": "테미스 갤러리",
-  "creditLabel": "PROMPT CREDIT",
-  "startView": "cinema"
+  "creditLabel": "PROMPT CREDIT"
 }
