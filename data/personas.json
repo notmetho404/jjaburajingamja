@@ -199,6 +199,32 @@
       "wide": {
         "src": "/assets/김건우_배경.png"
       },
+      "gallery": [
+        {
+          "src": "/assets/건우_충전.png",
+          "credit": "https://x.com/leftbypeace/status/2134992991458824593"
+        },
+        {
+          "src": "/assets/건우_우산.png",
+          "credit": "https://x.com/_NOA__x_x/status/2133277044809347428"
+        },
+        {
+          "src": "/assets/건우_3컬.png",
+          "credit": "https://x.com/_momolol/status/2135397874984980512"
+        },
+        {
+          "src": "/assets/건우데이비_끌어안기.png",
+          "credit": "https://x.com/_NOA__x_x/status/2134259350789353940"
+        },
+        {
+          "src": "/assets/건우데이비_뽀뽀3컷.png",
+          "credit": "https://x.com/yeon__ing/status/2135333344451895631"
+        },
+        {
+          "src": "/assets/건우데이비_체포.png",
+          "credit": "https://x.com/vast_bada/status/2136998247394906580"
+        }
+      ],
       "track": {
         "title": "What If It's Good",
         "src": "/assets/WHAT IF IT'S GOOD ― 김건우x데이비드 하트.mp3",
