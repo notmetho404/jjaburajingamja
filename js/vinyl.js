@@ -30,7 +30,9 @@ const V = P.map(p => {
   let cover = p.cover ? items.findIndex(x => x.src === p.cover) : -1;
   if (p.cover && cover < 0) { items.push({ src: p.cover, label: '', credit: '' }); cover = items.length - 1; }
   if (cover < 0) cover = items.length > 3 ? 3 : (items.length > 2 ? 2 : 0);              // 비워 두면 미디어 2번째 사진이 음반 재킷
-  const rel = Math.min(7, items.length - 1);
+  let rel = p.relPhoto ? items.findIndex(x => x.src === p.relPhoto) : -1;                  // 편집기에서 고른 RELATIONSHIP 사진
+  if (p.relPhoto && rel < 0) { items.push({ src: p.relPhoto, label: '', credit: '' }); rel = items.length - 1; }
+  if (rel < 0) rel = Math.min(7, items.length - 1);
   return { items, cover, rel, accent: accentOf(p) };
 });
 const tr = j => (P[j].track && P[j].track.src ? P[j].track : null);
@@ -52,12 +54,14 @@ const ICON_VOL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="v-sp"
 const sound = new Audio(); sound.preload = 'metadata';
 const A = {
   vol: (() => { try { const v = parseFloat(localStorage.getItem('nightorbit.vol')); return isFinite(v) ? clamp(v, 0, 1) : .8; } catch (e) { return .8; } })(),
-  muted: false, failed: false
+  muted: false, failed: false, rep: (() => { try { const r = localStorage.getItem('nightorbit.rep'); return r === 'all' || r === 'one' ? r : 'off'; } catch (e) { return 'off'; } })()
 };
 const applyVol = () => { sound.volume = A.muted ? 0 : A.vol; };
 function setVol(v) { A.vol = clamp(v, 0, 1); A.muted = A.vol === 0; applyVol(); try { localStorage.setItem('nightorbit.vol', String(A.vol || .8)); } catch (e) {} sync(); }
 function toggleMute() { A.muted = !A.muted; if (!A.muted && A.vol === 0) A.vol = .6; applyVol(); sync(); }
 applyVol();
+const REP = { off: '반복 끔', all: '전체 반복', one: '한 곡 반복' };
+function cycleRep() { A.rep = A.rep === 'off' ? 'all' : (A.rep === 'all' ? 'one' : 'off'); try { localStorage.setItem('nightorbit.rep', A.rep); } catch (e) {} sync(); }
 
 let i = 0, photo = 0, owner = -1, demo = false, frame = 0, demoStart = 0, pendingTime = 0;
 let listening = T('startView', 'record') !== 'cinema';
@@ -83,6 +87,14 @@ function togglePlay() {
 sound.addEventListener('loadedmetadata', () => { if (pendingTime > 0) { try { sound.currentTime = pendingTime; } catch (e) {} } pendingTime = 0; sync(); });
 sound.addEventListener('error', () => { if (sound.getAttribute('src')) { A.failed = true; sync(); } });
 for (const a of ['timeupdate', 'play', 'pause', 'ended', 'seeked']) sound.addEventListener(a, sync);
+const replay = () => { const p = sound.play(); if (p && p.catch) p.catch(() => { A.failed = true; sync(); }); };
+sound.addEventListener('ended', () => {                                            // 반복 재생
+  if (A.rep === 'off') return;
+  const list = P.map((_, k) => k).filter(tr); if (!list.length) return;
+  if (A.rep === 'one' || list.length === 1) { sound.currentTime = 0; replay(); return; }
+  const nx = list.find(k => k > owner); const k = nx === undefined ? list[0] : nx;    // 전체 반복: 다음 곡 → 마지막이면 처음으로
+  times[owner] = 0; times[k] = 0; choose(k); replay();
+});
 
 function rotate() {                                                                // 재생 중 LP 라벨이 음악에 맞춰 돕니다
   cancelAnimationFrame(frame);
@@ -105,6 +117,7 @@ function sync() {
   $$('.transport,.mini').forEach(w => {
     w.classList.toggle('muted', vv === 0); w.classList.toggle('vol-low', vv > 0 && vv < .5);
     const pb = $('.play', w); if (pb) { pb.textContent = ''; pb.dataset.s = playing ? 'pause' : 'play'; pb.setAttribute('aria-label', playing ? '일시정지' : '재생'); }
+    const rp = $('.rep', w); if (rp) { rp.dataset.m = A.rep; rp.setAttribute('aria-label', REP[A.rep]); rp.title = REP[A.rep]; }
     const vr = $('.volr', w); if (vr && document.activeElement !== vr) vr.value = Math.round(vv * 100);
     const vb = $('.vbtn', w); if (vb) vb.setAttribute('aria-label', vv === 0 ? '음소거 해제' : '음소거');
     const sk = $('[data-act=seek]', w); if (sk && document.activeElement !== sk) sk.value = dur ? Math.round(1000 * cur / dur) : 0;
@@ -113,9 +126,10 @@ function sync() {
 }
 
 /* ---------- 재생 막대 (곡이 있으면 재생·위치·시간·볼륨·가사, 없으면 회전 미리보기 버튼) ---------- */
+const ICON_REP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7.5V6.5a2 2 0 0 1 2-2h7.5M10.5 2.2l2.3 2.3-2.3 2.3M13 8.5v1a2 2 0 0 1-2 2H3.5M5.5 13.8l-2.3-2.3 2.3-2.3"/></svg>';
 const volHTML = '<span class="vbox"><button type="button" class="vbtn" data-act="mute" aria-label="음소거">' + ICON_VOL + '</button><input type="range" class="volr" data-act="vol" min="0" max="100" step="1" value="80" aria-label="볼륨"></span>';
 const player = j => tr(j)
-  ? `<div class="transport" data-p="${j}"><button type="button" class="play" data-act="play" aria-label="재생">▶</button><input type="range" data-act="seek" aria-label="재생 위치" min="0" max="1000" value="0"><small class="tm"></small>${volHTML}<button type="button" class="lyr" data-act="lyr" aria-expanded="false" hidden>가사</button><div class="lyrics" role="dialog" aria-label="가사" hidden><div class="ly-h"><b></b><button type="button" data-act="lyx" aria-label="가사 닫기">×</button></div><div class="ly-b" tabindex="0"></div></div></div>`
+  ? `<div class="transport" data-p="${j}"><button type="button" class="play" data-act="play" aria-label="재생">▶</button><input type="range" data-act="seek" aria-label="재생 위치" min="0" max="1000" value="0"><small class="tm"></small><button type="button" class="rep" data-act="rep" data-m="off" aria-label="반복 끔" title="반복 끔">${ICON_REP}<i>1</i></button>${volHTML}<button type="button" class="lyr" data-act="lyr" aria-expanded="false" hidden>가사</button><div class="lyrics" role="dialog" aria-label="가사" hidden><div class="ly-h"><b></b><button type="button" data-act="lyx" aria-label="가사 닫기">×</button></div><div class="ly-b" tabindex="0"></div></div></div>`
   : '<div class="player"><button class="preview" type="button" data-act="demo">▶ 회전 미리보기</button></div>';
 function hydrate(c) {
   $$('.transport', c).forEach(w => {
@@ -352,6 +366,7 @@ document.addEventListener('click', e => {
   else if (a === 'play') togglePlay();
   else if (a === 'mute') toggleMute();
   else if (a === 'demo') demoToggle();
+  else if (a === 'rep') cycleRep();
   else if (a === 'lyr') { const w = b.closest('.transport'); setLy(w, $('.lyrics', w).hidden); }
   else if (a === 'lyx') setLy(b.closest('.transport'), false);
 });

@@ -185,3 +185,11 @@ html{color-scheme:dark}
 
 /* 헤더 메뉴: 테미스 갤러리 링크도 다른 메뉴 버튼과 같은 글꼴 */
 .headlinks a{font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:normal;line-height:normal}
+
+/* ===== 반복 버튼 (끔 / 전체 / 한 곡) ===== */
+.transport .rep{position:relative;width:28px;height:28px;display:grid;place-items:center;color:#777;flex:none;transition:color .2s}
+.transport .rep svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.transport .rep i{position:absolute;right:0;bottom:1px;display:none;font:bold 8px/1 Arial,sans-serif;font-style:normal}
+.transport .rep[data-m=all],.transport .rep[data-m=one]{color:var(--accent)}
+.transport .rep[data-m=one] i{display:block}
+.transport .rep:hover{color:#ddd}.transport .rep[data-m=all]:hover,.transport .rep[data-m=one]:hover{color:var(--accent)}

@@ -50,6 +50,7 @@ content:
           - { name: workUrl, label: 작품 링크 (선택), type: string }
           - { name: ddayLabel, label: "디데이 이름 (선택, 예: 처음 만난 날)", type: string }
           - { name: ddayDate, label: "디데이 기준 날짜 (선택 — 지난 날이면 D+, 앞날이면 D-)", type: date }
+          - { name: relPhoto, label: "RELATIONSHIP 사진 (선택 — 디데이 옆에 나오는 사진. 비우면 미디어 8번째 사진이 쓰여요)", type: image }
           - { name: intro, label: 소개글 (줄바꿈 가능), type: text }
           - name: theme
             label: 테마
