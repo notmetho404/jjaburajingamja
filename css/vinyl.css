@@ -172,3 +172,13 @@ dialog.zoom::backdrop{background:#000}
 
 .brandbtn{display:flex;align-items:center;gap:inherit;font:inherit;letter-spacing:inherit;color:inherit}
 .brandbtn:hover{opacity:.8}
+
+/* ===== 스크롤바: 얇고 어두운 톤 (프로필·사진첩 창, 페이지 공통) ===== */
+html{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:#ffffff58;background-clip:content-box}
+*::-webkit-scrollbar-button{display:none}
+*::-webkit-scrollbar-corner{background:transparent}
