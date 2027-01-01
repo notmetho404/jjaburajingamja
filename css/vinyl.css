@@ -182,3 +182,6 @@ html{color-scheme:dark}
 *::-webkit-scrollbar-thumb:hover{background:#ffffff58;background-clip:content-box}
 *::-webkit-scrollbar-button{display:none}
 *::-webkit-scrollbar-corner{background:transparent}
+
+/* 헤더 메뉴: 테미스 갤러리 링크도 다른 메뉴 버튼과 같은 글꼴 */
+.headlinks a{font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:normal;line-height:normal}
