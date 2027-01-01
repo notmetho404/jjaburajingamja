@@ -153,3 +153,8 @@ dialog.zoom::backdrop{background:#000}
 .poster img.narrow,.poster img.wide{inset:auto;left:50%;top:50%;translate:-50% -50%;max-width:none}
 .poster .narrow{transition:opacity .35s,filter .4s}
 .poster .wide{transition:opacity .55s}
+
+/* ===== 재생/일시정지 아이콘: 글자 대신 도형으로 그려 정가운데 정렬 ===== */
+#quick,.play,.headlinks #quick{position:relative;font-size:0;line-height:0;padding:0}
+#quick::before,.play::before{content:'';position:absolute;left:50%;top:50%;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;transform:translate(-36%,-50%)}
+#quick[data-s=pause]::before,.play[data-s=pause]::before{width:10px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor;transform:translate(-50%,-50%)}

@@ -99,11 +99,11 @@ function sync() {
   const pv = $('.preview', root); if (pv) pv.textContent = demo ? '■ 미리보기 종료' : '▶ 회전 미리보기';
   rotate();
   const q = $('#quick');
-  if (q) { q.hidden = !t || listening; q.textContent = playing ? 'Ⅱ' : '▶'; q.setAttribute('aria-label', playing ? '일시정지' : '음악 재생'); }
+  if (q) { q.hidden = !t || listening; q.textContent = ''; q.dataset.s = playing ? 'pause' : 'play'; q.setAttribute('aria-label', playing ? '일시정지' : '음악 재생'); }
   const dur = isFinite(sound.duration) ? sound.duration : 0, vv = A.muted ? 0 : A.vol, cur = has ? sound.currentTime : 0;
   $$('.transport,.mini').forEach(w => {
     w.classList.toggle('muted', vv === 0); w.classList.toggle('vol-low', vv > 0 && vv < .5);
-    const pb = $('.play', w); if (pb) { pb.textContent = playing ? 'Ⅱ' : '▶'; pb.setAttribute('aria-label', playing ? '일시정지' : '재생'); }
+    const pb = $('.play', w); if (pb) { pb.textContent = ''; pb.dataset.s = playing ? 'pause' : 'play'; pb.setAttribute('aria-label', playing ? '일시정지' : '재생'); }
     const vr = $('.volr', w); if (vr && document.activeElement !== vr) vr.value = Math.round(vv * 100);
     const vb = $('.vbtn', w); if (vb) vb.setAttribute('aria-label', vv === 0 ? '음소거 해제' : '음소거');
     const sk = $('[data-act=seek]', w); if (sk && document.activeElement !== sk) sk.value = dur ? Math.round(1000 * cur / dur) : 0;
